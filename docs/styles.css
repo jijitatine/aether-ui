@@ -68,8 +68,11 @@ footer{max-width:var(--content-width);margin:0 auto;padding:30px 48px 50px;displ
 /* Keep the spacing specimens at their actual sizes on narrow screens. */
 @media(max-width:620px){
   .foundation-split{grid-template-columns:minmax(0,1fr)}
-  .spacing-list{height:auto;min-height:120px;flex-wrap:wrap;gap:12px}
+  .spacing-list{height:auto;min-height:120px;flex-wrap:wrap;gap:clamp(4px,2vw,12px)}
   .spacing-list div{flex:1 0 auto}
+}
+@media(max-width:360px){
+  .spacing-list{display:grid;grid-template-columns:minmax(24px,1fr) minmax(32px,1fr) minmax(48px,1fr) minmax(64px,1fr)}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
