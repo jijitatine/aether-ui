@@ -94,3 +94,13 @@ dialog[open].motion-closing:not(.drawer) {
 dialog[open].motion-closing:not(.drawer)::backdrop {
  animation:aether-drawer-backdrop-out var(--aether-duration-normal) ease both;
 }
+
+/* Picker motion stays on the real popover, including its native top layer. */
+.calendar-popover{--picker-offset:-10px;transform-origin:top center}
+.calendar-popover[data-placement="above"]{--picker-offset:10px;transform-origin:bottom center}
+@keyframes aether-picker-in{from{opacity:0;transform:translateY(var(--picker-offset)) scale(.96,.92)}to{opacity:1;transform:none}}
+@keyframes aether-picker-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(var(--picker-offset)) scale(.96,.92)}}
+.calendar-popover:not([hidden]){animation:aether-picker-in 350ms var(--motion-ease) both}
+.calendar-popover:not([hidden]):is(.picker-closing,.time-closing){animation:aether-picker-out 250ms cubic-bezier(.4,0,.2,1) both;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.calendar-popover:not([hidden]){animation:none!important}}
+[data-motion="off"] .calendar-popover:not([hidden]){animation:none!important}

@@ -19,7 +19,7 @@
       const value = source && document.getElementById(source)?.value;
       return value ? new Date(value+'T00:00:00Z') : null;
     };
-    let trigger;
+    let trigger, closing=false, closeTimer;
     let range;
     let current;
     let today;
@@ -31,7 +31,7 @@
     if (hasNativePopover) calendar.popover = 'manual';
 
     function positionCalendar() {
-      if (calendar.hidden) return;
+      if (calendar.hidden || closing) return;
 
       const styles = getComputedStyle(calendar);
       const edge = Number.parseFloat(styles.getPropertyValue('--aether-spacing-8'));
@@ -47,6 +47,7 @@
       const above = Math.max(0, Math.min(top - edge, viewportBottom) - visibleTop);
       const naturalHeight = calendar.scrollHeight + calendar.offsetHeight - calendar.clientHeight;
       const openAbove = below < naturalHeight && above > below;
+      calendar.dataset.placement = openAbove ? 'above' : 'below';
       calendar.style.maxHeight = `${openAbove ? above : below}px`;
       calendar.style.left = `${Math.max(viewportLeft, Math.min(left, viewportRight - calendar.offsetWidth))}px`;
       calendar.style.top = `${openAbove
@@ -54,12 +55,25 @@
         : Math.max(bottom + edge, visibleTop)}px`;
     }
 
-    function closeCalendar(restoreFocus = false) {
-      if (calendar.hidden) return;
-      trigger.setAttribute('aria-expanded', 'false');
-      if (hasNativePopover) calendar.hidePopover();
+    function finishClose() {
+      clearTimeout(closeTimer);
+      if (hasNativePopover && calendar.matches(':popover-open')) calendar.hidePopover();
       calendar.hidden = true;
-      if (restoreFocus) trigger.focus({ preventScroll: true });
+      calendar.classList.remove('picker-closing');
+      calendar.inert = false;
+      closing = false;
+    }
+    function closeCalendar(restoreFocus = false, immediate = false) {
+      if (calendar.hidden) return;
+      if (immediate) { trigger.setAttribute('aria-expanded','false'); finishClose(); return; }
+      if (closing) return;
+      closing = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus({preventScroll:true});
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'off') { finishClose(); return; }
+      calendar.inert = true;
+      calendar.classList.add('picker-closing');
+      closeTimer = setTimeout(finishClose, 250);
     }
 
     function calendarDate(year, monthIndex, day) {
@@ -137,11 +151,11 @@
 
     document.querySelectorAll('[data-calendar]').forEach((button) => {
       button.addEventListener('click', () => {
-        if (!calendar.hidden && trigger === button) {
+        if (!calendar.hidden && !closing && trigger === button) {
           closeCalendar();
           return;
         }
-        closeCalendar();
+        closeCalendar(false, true);
         trigger = button;
         range = button.dataset.calendar === 'range';
         const now = new Date();
@@ -221,7 +235,7 @@
       }
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !calendar.hidden) {
+      if (event.key === 'Escape' && !calendar.hidden && !closing) {
         event.preventDefault();
         closeCalendar(true);
       }

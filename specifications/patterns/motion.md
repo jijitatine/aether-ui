@@ -8,3 +8,5 @@ Cards enter on first visibility with bounded stagger; popovers and dialogs use s
 Dialog backdrop tint and blur interpolate together over the slow token, synchronized with the dialog entrance; do not rely on backdrop opacity alone.
 
 Exit motion: drawers reverse their desktop slide or mobile sheet entrance and fade the backdrop over the slow token. Popovers and panel changes may use inert visual snapshots while semantic state closes immediately; cancel snapshots on reopening. Sidebar backdrop fades with its slide. Respect reduced motion.
+
+Calendar and time popovers animate their real top-layer element: 350 ms entrance and 250 ms exit, with origin following above/below placement. No exit snapshots; close only after the exit duration, or immediately for reduced motion and switching calendar triggers.
