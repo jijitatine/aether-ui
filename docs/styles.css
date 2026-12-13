@@ -2329,3 +2329,6 @@ dialog.drawer[open] {
 [data-theme="dark"] .radio-option input { color-scheme: dark; }
 .radio-option:has(input:disabled) { color: var(--aether-semantic-text-secondary); cursor: not-allowed; }
 .radio-group-inline .radio-option { display: inline-flex; margin-inline-end: var(--aether-spacing-16); }
+
+.date-time-field input[type="hidden"]{display:none!important}
+.calendar-trigger[aria-invalid="true"]{border-color:var(--aether-semantic-danger)}

@@ -145,7 +145,7 @@
         title.textContent = range ? 'Choisir une période' : 'Choisir une date';
         grid.setAttribute('aria-multiselectable', String(range));
         renderCalendar();
-        button.after(calendar);
+        document.body.append(calendar);
         calendar.hidden = false;
         button.setAttribute('aria-expanded', 'true');
         if (hasNativePopover) calendar.showPopover();

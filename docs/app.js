@@ -286,60 +286,29 @@ import { createToast } from './toast.js';
     updateCurrentLink();
   });
 
-  document.querySelectorAll('[data-date-time-demo]').forEach((form) => {
-    const isRange = form.dataset.dateTimeDemo === 'range';
-    const start = form.elements.namedItem(isRange ? 'start' : 'date');
-    const end = form.elements.namedItem(isRange ? 'end' : 'time');
-    const result = form.querySelector('output');
-    const formatDate = new Intl.DateTimeFormat(root.lang, { dateStyle: 'long', timeZone: 'UTC' });
-    const fields = [start, end].map((input) => ({
-      input,
-      message: document.getElementById(input.getAttribute('aria-describedby')),
-    }));
-
-    function updateRange() {
-      end.min = start.value;
-      end.setCustomValidity(end.validity.rangeUnderflow
-        ? 'La date de fin doit être égale ou postérieure à la date de début.'
-        : '');
+  document.querySelectorAll('[data-date-time-demo]').forEach(form => {
+    const isRange=form.dataset.dateTimeDemo==='range';
+    const start=form.elements.namedItem(isRange?'start':'date');
+    const end=form.elements.namedItem(isRange?'end':'time');
+    const result=form.querySelector('output');
+    const formatDate=new Intl.DateTimeFormat(root.lang,{dateStyle:'long',timeZone:'UTC'});
+    const control=input=>document.querySelector('[data-calendar-input="'+input.id+'"]')||input;
+    function error(input,text){
+      const target=control(input), message=document.getElementById(input.getAttribute('aria-describedby'));
+      if(text)target.setAttribute('aria-invalid','true');else target.removeAttribute('aria-invalid');
+      message.textContent=text;message.hidden=!text;
     }
-
-    function showError(input, message) {
-      input.setAttribute('aria-invalid', 'true');
-      message.textContent = input.validationMessage;
-      message.hidden = false;
+    function validate(){
+      const a=start.value?'':'Choisissez une date.';
+      const b=!end.value?(isRange?'Choisissez une date.':'Choisissez une heure.'):isRange&&end.value<start.value?'La date de fin doit être égale ou postérieure à la date de début.':'';
+      error(start,a);error(end,b);return !a&&!b;
     }
-
-    function updateFields() {
-      if (isRange) updateRange();
-      result.textContent = '';
-      for (const { input, message } of fields) {
-        if (input.validity.valid) {
-          input.removeAttribute('aria-invalid');
-          message.hidden = true;
-        } else if (!message.hidden || (isRange && input === end && input.validity.rangeUnderflow)) {
-          showError(input, message);
-        }
-      }
-    }
-
-    for (const { input, message } of fields) {
-      input.addEventListener('invalid', () => showError(input, message));
-    }
-    form.addEventListener('input', updateFields);
-    form.addEventListener('change', updateFields);
-    if (isRange) updateRange();
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (isRange) {
-        updateRange();
-        if (!form.reportValidity()) return;
-      }
-      const startLabel = formatDate.format(start.valueAsDate);
-      result.textContent = isRange
-        ? `Période choisie du ${startLabel} au ${formatDate.format(end.valueAsDate)}.`
-        : `Créneau choisi le ${startLabel} à ${end.value}.`;
+    form.addEventListener('change',()=>{result.textContent='';if(form.dataset.validated)validate();});
+    form.addEventListener('submit',event=>{
+      event.preventDefault();form.dataset.validated='true';
+      if(!validate()){form.querySelector('[aria-invalid="true"]')?.focus();return;}
+      const label=value=>formatDate.format(new Date(value+'T00:00:00Z'));
+      result.textContent=isRange?`Période choisie du ${label(start.value)} au ${label(end.value)}.`:`Créneau choisi le ${label(start.value)} à ${end.value}.`;
     });
   });
 

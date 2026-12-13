@@ -7,7 +7,7 @@
   <title>Liste de produits · Aether UI</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="./tokens.css?v=motion4">
-  <link rel="stylesheet" href="./styles.css?v=motion4">
+  <link rel="stylesheet" href="./styles.css?v=calendar3">
   <link rel="stylesheet" href="./products.css?v=radio-v1">
   <script type="module" src="./products.js?v=table-pagination-v3"></script>
   <link rel="stylesheet" href="./motion.css?v=5">
@@ -43,18 +43,12 @@
           <legend>Période d’ajout</legend>
           <div class="catalog-dates">
             <div class="date-time-field">
-              <label for="date-from">Du</label>
-              <div class="date-time-control">
-                <input type="text" hidden id="date-from" aria-describedby="date-error"><button type="button" class="date-time-control calendar-trigger" data-calendar="single" data-calendar-input="date-from" aria-label="Choisir une date" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false"><span data-calendar-value data-empty>Choisir une date</span></button>
-                <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
-              </div>
+              <label id="date-from-label" for="date-from-trigger">Du</label>
+              <input type="hidden" id="date-from" aria-describedby="date-error"><button type="button" class="date-time-control calendar-trigger" data-calendar="single" data-calendar-input="date-from" id="date-from-trigger" aria-labelledby="date-from-label date-from-value" aria-describedby="date-error" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false"><span id="date-from-value" data-calendar-value data-empty>Choisir une date</span><span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span></button>
             </div>
             <div class="date-time-field">
-              <label for="date-to">Au</label>
-              <div class="date-time-control">
-                <input type="text" hidden id="date-to" aria-describedby="date-error"><button type="button" class="date-time-control calendar-trigger" data-calendar="single" data-calendar-input="date-to" aria-label="Choisir une date" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false"><span data-calendar-value data-empty>Choisir une date</span></button>
-                <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
-              </div>
+              <label id="date-to-label" for="date-to-trigger">Au</label>
+              <input type="hidden" id="date-to" aria-describedby="date-error"><button type="button" class="date-time-control calendar-trigger" data-calendar="single" data-calendar-input="date-to" id="date-to-trigger" aria-labelledby="date-to-label date-to-value" aria-describedby="date-error" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false"><span id="date-to-value" data-calendar-value data-empty>Choisir une date</span><span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span></button>
             </div>
           </div>
         </fieldset>
@@ -191,6 +185,6 @@
       <button class="button primary" id="calendar-apply" type="button">Valider</button>
     </div>
   </div>
-<script defer src="./calendar.js?v=1"></script>
+<script defer src="./calendar.js?v=3"></script>
 </body>
 </html>
