@@ -59,3 +59,15 @@ details[open] > :not(summary){animation:aether-row var(--aether-duration-normal)
 dialog[open].motion-closing:not(.drawer){animation:aether-dialog-in var(--aether-duration-slow) var(--motion-ease) reverse both}
 dialog[open].motion-closing::backdrop{animation:aether-backdrop-in var(--aether-duration-slow) var(--motion-ease) reverse both}
 dialog.motion-closing{pointer-events:none}
+
+/* Symmetric exits. Native modal stays open until focus can be restored. */
+dialog.drawer[open]{animation:drawer-slide-in var(--aether-duration-slow) var(--motion-ease) both}
+dialog.drawer[open].motion-closing{animation:drawer-slide-in var(--aether-duration-slow) var(--motion-ease) reverse both}
+@media(max-width:38rem){dialog.drawer[open],dialog.drawer[open].motion-closing{animation-name:drawer-sheet-in}}
+.combobox-popup:not([hidden]),.calendar-popover:not([hidden]){animation:aether-pop var(--aether-duration-normal) var(--motion-ease) both}
+@media(max-width:860px){.sidebar-backdrop{transition:opacity var(--aether-duration-slow) var(--motion-ease)}}
+@keyframes aether-overlay-exit{to{opacity:0;transform:scale(.97)}}
+@keyframes aether-content-exit{to{opacity:0;transform:translateY(calc(-1 * var(--motion-offset)))}}
+@media(prefers-reduced-motion:reduce){dialog.drawer[open],dialog.drawer[open].motion-closing,.combobox-popup,.calendar-popover{animation:none!important}.sidebar-backdrop{transition:none!important}}
+[data-motion="off"] :is(dialog.drawer[open],.combobox-popup,.calendar-popover){animation:none!important}
+[data-motion="off"] .sidebar-backdrop{transition:none!important}

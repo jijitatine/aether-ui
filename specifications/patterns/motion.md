@@ -6,3 +6,5 @@ Use existing fast (180 ms), normal (350 ms), slow (500 ms) duration tokens. Use 
 Cards enter on first visibility with bounded stagger; popovers and dialogs use subtle scale and fade; step panels and disclosure content fade upward; chart bars grow and lines draw; toast exits use the fast token. Drawer retains its existing slide. Buttons compress on press and mobile sidebar uses the shared easing. Skeleton shimmer is decorative and stops after three cycles in the demo. No animation conveys essential information. The documentation toggle disables the new motion effects; system reduced motion takes precedence.
 
 Dialog backdrop tint and blur interpolate together over the slow token, synchronized with the dialog entrance; do not rely on backdrop opacity alone.
+
+Exit motion: drawers reverse their desktop slide or mobile sheet entrance and fade the backdrop over the slow token. Popovers and panel changes may use inert visual snapshots while semantic state closes immediately; cancel snapshots on reopening. Sidebar backdrop fades with its slide. Respect reduced motion.
