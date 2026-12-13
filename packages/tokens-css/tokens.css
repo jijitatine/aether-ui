@@ -11,9 +11,9 @@
   --aether-glass-blur-large: 40px;
   --aether-glass-saturation: 180%;
   --aether-glass-border-width: 1px;
-  --aether-duration-fast: 120ms;
-  --aether-duration-normal: 200ms;
-  --aether-duration-slow: 300ms;
+  --aether-duration-fast: 180ms;
+  --aether-duration-normal: 350ms;
+  --aether-duration-slow: 500ms;
   --aether-radius-0: 0px;
   --aether-radius-6: 6px;
   --aether-radius-10: 10px;
