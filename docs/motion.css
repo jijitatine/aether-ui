@@ -19,8 +19,8 @@
 .aether-motion-enter{animation:aether-row var(--aether-duration-slow) var(--motion-ease) both;animation-delay:calc(var(--motion-index,0)*var(--motion-stagger))}
 .select-popover:not([hidden]),.combobox-popover:not([hidden]),.action-menu-popup:not([hidden]){animation:aether-pop var(--aether-duration-normal) var(--motion-ease) both;transform-origin:top center}
 .pagination-size .select-popover{transform-origin:bottom center}
-dialog[open]:not(.drawer){animation:aether-pop var(--aether-duration-slow) var(--motion-ease) both}
-dialog[open]::backdrop{animation:aether-fade var(--aether-duration-normal) ease both}
+dialog[open]:not(.drawer){animation:aether-dialog-in var(--aether-duration-slow) var(--motion-ease) both}
+dialog[open]::backdrop{animation:aether-backdrop-in var(--aether-duration-slow) var(--motion-ease) both}
 [data-stepper-panel]:not([hidden]){animation:aether-row var(--aether-duration-normal) var(--motion-ease) both}
 .feedback-toast:not([hidden]){animation:aether-row var(--aether-duration-slow) var(--motion-ease) both}
 .feedback-toast.motion-exit{animation:aether-out var(--aether-duration-fast) ease both;pointer-events:none}
@@ -45,3 +45,13 @@ details[open] > :not(summary){animation:aether-row var(--aether-duration-normal)
 [data-motion="off"] dialog[open]::backdrop{animation:none!important}
 [data-motion="off"] :is(.sidebar,.button,.motion-demo i){transition:none!important}
 [data-motion="off"] .button:active{transform:none!important}
+
+/* Animate the backdrop material itself, rather than only its opacity. */
+@keyframes aether-backdrop-in {
+  from { background-color:transparent; -webkit-backdrop-filter:blur(0px); backdrop-filter:blur(0px); }
+  to { background-color:color-mix(in srgb,var(--aether-semantic-background) 46%,transparent); -webkit-backdrop-filter:blur(var(--aether-glass-blur-small)); backdrop-filter:blur(var(--aether-glass-blur-small)); }
+}
+@keyframes aether-dialog-in {
+  from { opacity:0; transform:translateY(var(--aether-spacing-8)) scale(.98); }
+  to { opacity:1; transform:none; }
+}

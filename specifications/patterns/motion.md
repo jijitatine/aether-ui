@@ -4,3 +4,5 @@ Use existing fast (120 ms), normal (200 ms), slow (300 ms) duration tokens. Use 
 
 ## Extended examples
 Cards enter on first visibility with bounded stagger; popovers and dialogs use subtle scale and fade; step panels and disclosure content fade upward; chart bars grow and lines draw; toast exits use the fast token. Drawer retains its existing slide. Buttons compress on press and mobile sidebar uses the shared easing. Skeleton shimmer is decorative and stops after three cycles in the demo. No animation conveys essential information. The documentation toggle disables the new motion effects; system reduced motion takes precedence.
+
+Dialog backdrop tint and blur interpolate together over the slow token, synchronized with the dialog entrance; do not rely on backdrop opacity alone.

@@ -16,3 +16,6 @@ Use native semantics where possible. Keyboard operability, visible focus, access
 
 ## Implementation guidance
 Adapt the contract to platform idioms; preserve documented semantics and behavior. Add component-specific interaction tests before publishing.
+
+## Opening motion
+On opening, fade the backdrop tint from transparent and interpolate its blur from zero to the semantic glass material blur. In parallel fade the dialog from transparent with a subtle upward translation and scale. Both use the slow duration token (300 ms). Preserve native modal focus, immediate interaction and reduced-motion behavior. Drawer retains its own entrance.
