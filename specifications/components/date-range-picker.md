@@ -26,3 +26,5 @@ complete draft. Dismissal preserves the previously confirmed selection.
 Keyboard navigation follows the DatePicker calendar.
 
 Use Aether calendar controls for both endpoints or the shared range popover; do not invoke native browser date pickers.
+
+End dates earlier than the selected start are disabled. Changing the start beyond an existing end clears the end. Equal endpoints are valid. Apply the same rule to paired fields and the range calendar.

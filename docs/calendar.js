@@ -12,6 +12,13 @@
     const fieldDateFormat = new Intl.DateTimeFormat(root.lang, { dateStyle: 'medium', timeZone: 'UTC' });
     const fullDateFormat = new Intl.DateTimeFormat(root.lang, { dateStyle: 'full', timeZone: 'UTC' });
     const committed = new Map();
+    const pairs = {"range-start":"range-end","date-from":"date-to"};
+    const minDate = () => {
+      const id = trigger?.dataset.calendarInput;
+      const source = Object.keys(pairs).find(key => pairs[key] === id);
+      const value = source && document.getElementById(source)?.value;
+      return value ? new Date(value+'T00:00:00Z') : null;
+    };
     let trigger;
     let range;
     let current;
@@ -91,7 +98,8 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = String(day);
-        button.tabIndex = +date === +current ? 0 : -1;
+        button.disabled = Boolean((minDate() && date < minDate()) || (range && start && !end && date < start));
+        button.tabIndex = !button.disabled && +date === +current ? 0 : -1;
         button.setAttribute('aria-label', fullDateFormat.format(date));
         if (+date === +today) button.setAttribute('aria-current', 'date');
         const endpoint = (start && +date === +start) || (end && +date === +end);
@@ -105,8 +113,7 @@
             start = date;
             end = null;
           } else if (date < start) {
-            end = start;
-            start = date;
+            return;
           } else {
             end = date;
           }
@@ -115,7 +122,7 @@
         cell.append(button);
       }
 
-      apply.disabled = !start || (range && !end);
+      apply.disabled = !start || (range && !end) || Boolean(minDate() && start < minDate());
       const message = start
         ? end
           ? `Du ${dateFormat.format(start)} au ${dateFormat.format(end)}.`
@@ -125,7 +132,7 @@
         : range ? 'Choisissez la date de début.' : 'Choisissez un jour.';
       if (hint.textContent !== message) hint.textContent = message;
       positionCalendar();
-      if (focusDay) weeks.querySelector('[tabindex="0"]').focus();
+      if (focusDay) (weeks.querySelector('[tabindex="0"]') || apply).focus();
     }
 
     document.querySelectorAll('[data-calendar]').forEach((button) => {
@@ -142,6 +149,7 @@
         const input = document.getElementById(button.dataset.calendarInput);
         [start, end] = input ? [input.value ? new Date(input.value+'T00:00:00Z') : null, null] : (committed.get(button) ?? [null, null]);
         current = start ?? today;
+        if (minDate() && current < minDate()) current = minDate();
         title.textContent = range ? 'Choisir une période' : 'Choisir une date';
         grid.setAttribute('aria-multiselectable', String(range));
         renderCalendar();
@@ -152,7 +160,7 @@
         if (hasNativePopover) calendar.showPopover();
         positionCalendar();
         calendar.scrollTop = 0;
-        weeks.querySelector('[tabindex="0"]').focus();
+        (weeks.querySelector('[tabindex="0"]') || apply).focus();
       });
     });
 
@@ -177,13 +185,22 @@
         default: return;
       }
       event.preventDefault();
+      if (minDate() && current < minDate()) current = minDate();
       renderCalendar(true);
     });
 
     apply.addEventListener('click', () => {
       committed.set(trigger, [start, end]);
       const input = document.getElementById(trigger.dataset.calendarInput);
-      if (input) { input.value = start.toISOString().slice(0,10); input.dispatchEvent(new Event('input',{bubbles:true})); input.dispatchEvent(new Event('change',{bubbles:true})); }
+      if (input) { input.value = start.toISOString().slice(0,10);
+        const other = document.getElementById(pairs[input.id]);
+        if (other?.value && other.value < input.value) {
+          other.value = '';
+          const label = document.querySelector('[data-calendar-input="'+other.id+'"] [data-calendar-value]');
+          if (label) { label.textContent='Choisir une date'; label.setAttribute('data-empty',''); }
+          other.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+         input.dispatchEvent(new Event('input',{bubbles:true})); input.dispatchEvent(new Event('change',{bubbles:true})); }
       const value = trigger.querySelector('[data-calendar-value]');
       value.textContent = end
         ? `${fieldDateFormat.format(start)} – ${fieldDateFormat.format(end)}`

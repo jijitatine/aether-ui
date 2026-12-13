@@ -2375,3 +2375,5 @@ dialog.drawer[open] {
 .aether-time-popover.time-closing{animation:aether-overlay-exit var(--aether-duration-normal) var(--motion-ease) both;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.aether-time-popover{animation:none!important}}
 [data-motion="off"] .aether-time-popover{animation:none!important}
+
+.calendar-grid button:disabled{opacity:.35;cursor:not-allowed;background:transparent;color:var(--aether-semantic-text-secondary)}
