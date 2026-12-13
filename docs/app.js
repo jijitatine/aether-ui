@@ -164,25 +164,41 @@ import { createToast } from './toast.js';
   const tabList = document.querySelector('[role="tablist"]');
   if (tabList) {
     const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-    const selectTab = (tab) => {
-      const previous = tabs.findIndex(item => item.getAttribute("aria-selected") === "true");
-      const next = tabs.indexOf(tab);
-      if (tab.disabled || next === previous) return;
-      tabList.style.setProperty("--tab-index", next);
-      tabs.forEach((item) => {
-        const selected = item === tab;
+    const panelFor = tab => document.getElementById(tab.getAttribute('aria-controls'));
+    let requested = tabs.find(item => item.getAttribute('aria-selected') === 'true');
+    let transition = null;
+    const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || tabList.closest('[data-motion="off"]');
+    const selectTab = async tab => {
+      if (!tab || tab.disabled || tab === requested) return;
+      requested = tab;
+      tab.focus();
+      tabList.style.setProperty('--tab-index', tabs.indexOf(tab));
+      if (transition) return;
+      const previous = tabs.find(item => !panelFor(item).hidden);
+      const outgoing = previous && panelFor(previous);
+      if (outgoing && !reduced() && outgoing.animate) {
+        outgoing.classList.remove('motion-panel-enter');
+        const direction = tabs.indexOf(tab) > tabs.indexOf(previous) ? 1 : -1;
+        transition = outgoing.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+(-direction*12)+'px)'}],{duration:180,easing:'ease-in',fill:'forwards'});
+        try { await transition.finished; } catch {}
+      }
+      const target = requested;
+      tabs.forEach(item => {
+        const selected = item === target;
         item.setAttribute('aria-selected', String(selected));
         item.tabIndex = selected ? 0 : -1;
-        const panel = document.getElementById(item.getAttribute('aria-controls'));
+        const panel = panelFor(item);
         panel.hidden = !selected;
-        if (selected) {
-          panel.style.setProperty('--motion-direction', next > previous ? '1' : '-1');
-          panel.classList.remove('motion-panel-enter');
-          void panel.offsetWidth;
-          panel.classList.add('motion-panel-enter');
-        }
+        panel.classList.remove('motion-panel-enter');
       });
-      tab.focus();
+      transition?.cancel();
+      transition = null;
+      const incoming = panelFor(target);
+      if (!reduced() && target !== previous) {
+        incoming.style.setProperty('--motion-direction', tabs.indexOf(target) > tabs.indexOf(previous) ? '1' : '-1');
+        void incoming.offsetWidth;
+        incoming.classList.add('motion-panel-enter');
+      }
     };
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => selectTab(tab));
