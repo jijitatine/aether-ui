@@ -90,13 +90,14 @@
 /* Visual-only exit snapshots: original controls hide immediately, preserving
    keyboard, ARIA, focus restoration and rapid reopen behavior. */
 (() => {
-  const selector='.select-popover,.combobox-popup,.action-menu-popup,.calendar-popover,.tab-panel,[data-stepper-panel],.feedback-alert';
+  const selector='.select-popover,.combobox-popup,.combobox-popover,.action-menu-popup,.calendar-popover:not(.aether-time-popover),.tab-panel,[data-stepper-panel],.feedback-alert';
   const snapshots=new WeakMap(), exits=new WeakMap();
   const enabled=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.closest('[data-motion="off"]');
   const capture=el=>{
     if(el.hidden || !el.getClientRects().length)return;
     const rect=el.getBoundingClientRect();
     const clone=el.cloneNode(true);
+    clone.classList.add('motion-exit-snapshot');
     clone.removeAttribute('id');
     clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
     clone.setAttribute('aria-hidden','true');clone.inert=true;
@@ -113,10 +114,10 @@
     const host=el.closest('dialog[open]')||document.body;
     clone.hidden=false;
     const content=el.matches('.tab-panel,[data-stepper-panel]');
-    clone.style.animation=(content?'aether-content-exit':'aether-overlay-exit')+' var(--aether-duration-normal) var(--motion-ease) both';
+    clone.style.animation=(el.matches('.action-menu-popup')?'aether-shutter-out':content?'aether-content-exit':'aether-overlay-exit')+' var(--aether-duration-slow) var(--motion-exit-ease) both';
     host.append(clone);exits.set(el,clone);
     clone.addEventListener('animationend',()=>{clone.remove();if(exits.get(el)===clone)exits.delete(el);},{once:true});
-    setTimeout(()=>{clone.remove();if(exits.get(el)===clone)exits.delete(el);},600);
+    setTimeout(()=>{clone.remove();if(exits.get(el)===clone)exits.delete(el);},parseFloat(getComputedStyle(clone).getPropertyValue('--aether-duration-slow'))+150 || 650);
   };
   const elements=[...document.querySelectorAll(selector)];
   // Capture before the synchronous handlers change hidden state.
@@ -128,3 +129,17 @@
   elements.forEach(el=>{observer.observe(el,{attributes:true,attributeFilter:['hidden']});capture(el);});
   window.addEventListener('resize',()=>elements.forEach(capture));
 })();
+
+/* Native details: keep content visible during the closing animation. */
+document.querySelectorAll('details').forEach(details=>{
+ const summary=details.querySelector(':scope > summary');if(!summary)return;
+ let animation;
+ summary.addEventListener('click',event=>{
+  if(!details.open||matchMedia('(prefers-reduced-motion: reduce)').matches||details.closest('[data-motion="off"]'))return;
+  event.preventDefault();if(animation)return;
+  const from=details.getBoundingClientRect().height,to=summary.getBoundingClientRect().height+parseFloat(getComputedStyle(details).paddingTop)+parseFloat(getComputedStyle(details).paddingBottom);
+  details.style.overflow='hidden';
+  animation=details.animate([{height:from+'px'},{height:to+'px'}],{duration:parseFloat(getComputedStyle(details).getPropertyValue('--aether-duration-slow'))||500,easing:'cubic-bezier(.4,0,.7,1)'});
+  animation.onfinish=()=>{details.open=false;details.style.removeProperty('overflow');animation=null;};
+ });
+});
