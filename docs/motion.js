@@ -56,3 +56,33 @@
     section.querySelector('.component-heading')?.append(button);
   });
 })();
+
+(() => {
+  document.querySelectorAll('dialog:not(.drawer)').forEach(dialog => {
+    const nativeClose = dialog.close.bind(dialog);
+    let closing = false, timer;
+    dialog.close = (...args) => {
+      if (!dialog.open || closing) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || dialog.closest('[data-motion="off"]')) { nativeClose(...args); return; }
+      closing = true;
+      dialog.classList.add('motion-closing');
+      const duration = parseFloat(getComputedStyle(dialog).getPropertyValue('--aether-duration-slow')) || 500;
+      timer = setTimeout(() => {
+        if (dialog.open) nativeClose(...args);
+        dialog.classList.remove('motion-closing');
+        closing = false;
+      }, duration);
+    };
+    dialog.addEventListener('cancel', event => {
+      if (event.defaultPrevented) return;
+      event.preventDefault(); dialog.close();
+    });
+    dialog.addEventListener('submit', event => {
+      if (event.defaultPrevented || !(event.target instanceof HTMLFormElement)) return;
+      const method = event.submitter?.getAttribute('formmethod') || event.target.getAttribute('method');
+      if (method?.toLowerCase() !== 'dialog') return;
+      event.preventDefault(); dialog.close(event.submitter?.value ?? '');
+    });
+    dialog.addEventListener('close', () => {clearTimeout(timer);closing=false;dialog.classList.remove('motion-closing');});
+  });
+})();
