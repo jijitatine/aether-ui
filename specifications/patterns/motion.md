@@ -9,4 +9,4 @@ Dialog backdrop tint and blur interpolate together over the slow token, synchron
 
 Exit motion: drawers reverse their desktop slide or mobile sheet entrance and fade the backdrop over the slow token. Popovers and panel changes may use inert visual snapshots while semantic state closes immediately; cancel snapshots on reopening. Sidebar backdrop fades with its slide. Respect reduced motion.
 
-Exit motion uses the slow token with a dedicated accelerating curve and distinct keyframes. Action menus reveal and conceal vertically using clip-path. Toasts and time popovers use the same slow exit duration. Native details collapse before removing content.
+Exit motion uses the normal token (350 ms) with a dedicated accelerating curve and distinct keyframes. Action menus reveal and conceal vertically using clip-path. Toasts and time popovers use the same normal exit duration. Native details collapse before removing content.

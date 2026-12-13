@@ -78,17 +78,17 @@ dialog.drawer[open].motion-closing{animation:drawer-slide-in var(--aether-durati
 @keyframes aether-backdrop-out{from{background-color:color-mix(in srgb,var(--aether-semantic-background) 46%,transparent);backdrop-filter:blur(var(--aether-glass-blur-small));-webkit-backdrop-filter:blur(var(--aether-glass-blur-small))}to{background-color:transparent;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px)}}
 @keyframes aether-drawer-out{from{transform:none}to{transform:translateX(105%)}}
 @keyframes aether-sheet-out{from{transform:none}to{transform:translateY(105%)}}
-dialog[open].motion-closing:not(.drawer){animation:aether-dialog-out var(--aether-duration-slow) var(--motion-exit-ease) both}
-dialog[open].motion-closing::backdrop{animation:aether-backdrop-out var(--aether-duration-slow) var(--motion-exit-ease) both}
-dialog.drawer[open].motion-closing{animation:aether-drawer-out var(--aether-duration-slow) var(--motion-exit-ease) both}
+dialog[open].motion-closing:not(.drawer){animation:aether-dialog-out var(--aether-duration-normal) var(--motion-exit-ease) both}
+dialog[open].motion-closing::backdrop{animation:aether-backdrop-out var(--aether-duration-normal) var(--motion-exit-ease) both}
+dialog.drawer[open].motion-closing{animation:aether-drawer-out var(--aether-duration-normal) var(--motion-exit-ease) both}
 @media(max-width:38rem){dialog.drawer[open].motion-closing{animation-name:aether-sheet-out}}
 @keyframes aether-overlay-exit{0%{opacity:1;transform:none}35%{opacity:.9}100%{opacity:0;transform:translateY(-16px) scale(.90)}}
 @keyframes aether-content-exit{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-24px)}}
 @keyframes aether-shutter-in{from{clip-path:inset(0 0 100% 0);opacity:.5;transform:translateY(-8px)}to{clip-path:inset(0);opacity:1;transform:none}}
 @keyframes aether-shutter-out{from{clip-path:inset(0);opacity:1;transform:none}to{clip-path:inset(0 0 100% 0);opacity:.3;transform:translateY(-8px)}}
 .action-menu-popup:not([hidden]):not(.motion-exit-snapshot){animation:aether-shutter-in var(--aether-duration-slow) var(--motion-ease) both}
-.feedback-toast.motion-exit{animation:aether-toast-out var(--aether-duration-slow) var(--motion-exit-ease) both}
+.feedback-toast.motion-exit{animation:aether-toast-out var(--aether-duration-normal) var(--motion-exit-ease) both}
 @keyframes aether-toast-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(36px) scale(.94)}}
-.aether-time-popover.time-closing{animation:aether-overlay-exit var(--aether-duration-slow) var(--motion-exit-ease) both}
+.aether-time-popover.time-closing{animation:aether-overlay-exit var(--aether-duration-normal) var(--motion-exit-ease) both}
 @media(prefers-reduced-motion:reduce){.motion-exit-snapshot,.aether-time-popover{animation:none!important}}
 [data-motion="off"] :is(.motion-exit-snapshot,.aether-time-popover){animation:none!important}

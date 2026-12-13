@@ -23,7 +23,7 @@ export function createToast() {
     clearTimeout(exitTimer);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || toast.closest('[data-motion="off"]')) { toast.hidden = true; return; }
     toast.classList.add("motion-exit");
-    exitTimer = setTimeout(() => { toast.hidden = true; toast.classList.remove("motion-exit"); }, parseFloat(getComputedStyle(toast).getPropertyValue('--aether-duration-slow')) || 500);
+    exitTimer = setTimeout(() => { toast.hidden = true; toast.classList.remove("motion-exit"); }, parseFloat(getComputedStyle(toast).getPropertyValue('--aether-duration-normal')) || 350);
   };
 
   const scheduleToastDismissal = () => {

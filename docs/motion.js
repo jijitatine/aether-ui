@@ -66,7 +66,7 @@
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || dialog.closest('[data-motion="off"]')) { nativeClose(...args); return; }
       closing = true;
       dialog.classList.add('motion-closing');
-      const duration = parseFloat(getComputedStyle(dialog).getPropertyValue('--aether-duration-slow')) || 500;
+      const duration = parseFloat(getComputedStyle(dialog).getPropertyValue('--aether-duration-normal')) || 350;
       timer = setTimeout(() => {
         if (dialog.open) nativeClose(...args);
         dialog.classList.remove('motion-closing');
@@ -114,10 +114,10 @@
     const host=el.closest('dialog[open]')||document.body;
     clone.hidden=false;
     const content=el.matches('.tab-panel,[data-stepper-panel]');
-    clone.style.animation=(el.matches('.action-menu-popup')?'aether-shutter-out':content?'aether-content-exit':'aether-overlay-exit')+' var(--aether-duration-slow) var(--motion-exit-ease) both';
+    clone.style.animation=(el.matches('.action-menu-popup')?'aether-shutter-out':content?'aether-content-exit':'aether-overlay-exit')+' var(--aether-duration-normal) var(--motion-exit-ease) both';
     host.append(clone);exits.set(el,clone);
     clone.addEventListener('animationend',()=>{clone.remove();if(exits.get(el)===clone)exits.delete(el);},{once:true});
-    setTimeout(()=>{clone.remove();if(exits.get(el)===clone)exits.delete(el);},parseFloat(getComputedStyle(clone).getPropertyValue('--aether-duration-slow'))+150 || 650);
+    setTimeout(()=>{clone.remove();if(exits.get(el)===clone)exits.delete(el);},parseFloat(getComputedStyle(clone).getPropertyValue('--aether-duration-normal'))+150 || 650);
   };
   const elements=[...document.querySelectorAll(selector)];
   // Capture before the synchronous handlers change hidden state.
@@ -139,7 +139,7 @@ document.querySelectorAll('details').forEach(details=>{
   event.preventDefault();if(animation)return;
   const from=details.getBoundingClientRect().height,to=summary.getBoundingClientRect().height+parseFloat(getComputedStyle(details).paddingTop)+parseFloat(getComputedStyle(details).paddingBottom);
   details.style.overflow='hidden';
-  animation=details.animate([{height:from+'px'},{height:to+'px'}],{duration:parseFloat(getComputedStyle(details).getPropertyValue('--aether-duration-slow'))||500,easing:'cubic-bezier(.4,0,.7,1)'});
+  animation=details.animate([{height:from+'px'},{height:to+'px'}],{duration:parseFloat(getComputedStyle(details).getPropertyValue('--aether-duration-normal'))||350,easing:'cubic-bezier(.4,0,.7,1)'});
   animation.onfinish=()=>{details.open=false;details.style.removeProperty('overflow');animation=null;};
  });
 });
