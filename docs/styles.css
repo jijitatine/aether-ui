@@ -2332,3 +2332,31 @@ dialog.drawer[open] {
 
 .date-time-field input[type="hidden"]{display:none!important}
 .calendar-trigger[aria-invalid="true"]{border-color:var(--aether-semantic-danger)}
+
+/* One field geometry for every Aether calendar, including form and filter use. */
+.calendar-trigger.date-time-control {
+  appearance:none;
+  -webkit-appearance:none;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  inline-size:100%;
+  block-size:var(--aether-spacing-48);
+  min-block-size:var(--aether-spacing-48);
+  padding:0 var(--aether-spacing-40) 0 var(--aether-spacing-12);
+  text-align:start;
+  font-weight:400;
+  margin:0;
+}
+.calendar-trigger [data-calendar-value] {
+  display:block;
+  min-inline-size:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.calendar-trigger:focus-visible {
+  outline:2px solid var(--aether-semantic-accent);
+  outline-offset:2px;
+}
+.calendar-trigger .date-time-icon { inset-inline-end:var(--aether-spacing-12); }

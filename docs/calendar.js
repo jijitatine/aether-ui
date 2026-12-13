@@ -145,6 +145,7 @@
         title.textContent = range ? 'Choisir une période' : 'Choisir une date';
         grid.setAttribute('aria-multiselectable', String(range));
         renderCalendar();
+        // Keep the shared popover outside field layout in every example.
         document.body.append(calendar);
         calendar.hidden = false;
         button.setAttribute('aria-expanded', 'true');

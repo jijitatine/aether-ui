@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./tokens.css?v=motion4">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css"
     integrity="sha384-Nq6PQ+9vJPvw7U/VfDELyrWoGQMsy0gi6QShhaSrGzkpF5KkM40csg2leky+YMTd" crossorigin="anonymous">
-  <link rel="stylesheet" href="./styles.css?v=calendar3">
+  <link rel="stylesheet" href="./styles.css?v=calendar4">
   <link rel="stylesheet" href="./motion.css?v=5">
 </head>
 <body>
@@ -345,7 +345,10 @@
             <div class="date-time-fields">
               <div class="date-time-field">
                 <label id="booking-date-label" for="booking-date-trigger">Date</label>
-                <input id="booking-date" type="hidden" name="date" aria-describedby="booking-date-error"><button type="button" class="date-time-control calendar-trigger" data-calendar="single" data-calendar-input="booking-date" id="booking-date-trigger" aria-labelledby="booking-date-label booking-date-value" aria-describedby="booking-date-error" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false"><span id="booking-date-value" data-calendar-value data-empty>Choisir une date</span><span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span></button>
+                <input id="booking-date" type="hidden" name="date" aria-describedby="booking-date-error"><button id="booking-date-trigger" class="date-time-control calendar-trigger" type="button" data-calendar="single" data-calendar-input="booking-date" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false" aria-labelledby="booking-date-label booking-date-value" aria-describedby="booking-date-error">
+                  <span id="booking-date-value" data-calendar-value data-empty>Choisir une date</span>
+                  <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
+                </button>
                 <small id="booking-date-error" hidden></small>
               </div>
               <div class="date-time-field">
@@ -376,12 +379,18 @@
             <div class="date-time-fields">
               <div class="date-time-field">
                 <label id="range-start-label" for="range-start-trigger">Date de début</label>
-                <input id="range-start" type="hidden" name="start" aria-describedby="range-start-error"><button type="button" class="date-time-control calendar-trigger" data-calendar="single" data-calendar-input="range-start" id="range-start-trigger" aria-labelledby="range-start-label range-start-value" aria-describedby="range-start-error" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false"><span id="range-start-value" data-calendar-value data-empty>Choisir une date</span><span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span></button>
+                <input id="range-start" type="hidden" name="start" aria-describedby="range-start-error"><button id="range-start-trigger" class="date-time-control calendar-trigger" type="button" data-calendar="single" data-calendar-input="range-start" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false" aria-labelledby="range-start-label range-start-value" aria-describedby="range-start-error">
+                  <span id="range-start-value" data-calendar-value data-empty>Choisir une date</span>
+                  <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
+                </button>
                 <small id="range-start-error" hidden></small>
               </div>
               <div class="date-time-field">
                 <label id="range-end-label" for="range-end-trigger">Date de fin</label>
-                <input id="range-end" type="hidden" name="end" aria-describedby="range-end-error"><button type="button" class="date-time-control calendar-trigger" data-calendar="single" data-calendar-input="range-end" id="range-end-trigger" aria-labelledby="range-end-label range-end-value" aria-describedby="range-end-error" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false"><span id="range-end-value" data-calendar-value data-empty>Choisir une date</span><span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span></button>
+                <input id="range-end" type="hidden" name="end" aria-describedby="range-end-error"><button id="range-end-trigger" class="date-time-control calendar-trigger" type="button" data-calendar="single" data-calendar-input="range-end" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false" aria-labelledby="range-end-label range-end-value" aria-describedby="range-end-error">
+                  <span id="range-end-value" data-calendar-value data-empty>Choisir une date</span>
+                  <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
+                </button>
                 <small id="range-end-error" hidden></small>
               </div>
             </div>
@@ -402,16 +411,16 @@
             <div class="date-time-field">
               <label id="calendar-date-label" for="calendar-date">Date</label>
               <button id="calendar-date" class="date-time-control calendar-trigger" type="button" data-calendar="single" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false" aria-labelledby="calendar-date-label calendar-date-value">
-                <span id="calendar-date-value" data-calendar-value data-empty>Choisir une date</span>
-                <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
-              </button>
+                  <span id="calendar-date-value" data-calendar-value data-empty>Choisir une date</span>
+                  <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
+                </button>
             </div>
             <div class="date-time-field">
               <label id="calendar-range-label" for="calendar-range">Période</label>
               <button id="calendar-range" class="date-time-control calendar-trigger" type="button" data-calendar="range" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false" aria-labelledby="calendar-range-label calendar-range-value">
-                <span id="calendar-range-value" data-calendar-value data-empty>Choisir une période</span>
-                <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
-              </button>
+                  <span id="calendar-range-value" data-calendar-value data-empty>Choisir une période</span>
+                  <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
+                </button>
             </div>
           </div>
         </div>
@@ -864,6 +873,6 @@
     integrity="sha384-/L1njH4bbgNt9Uk3HwJ272N9fxJzRBQCxhtwGkZiqgl+Nxpq2ETUNZhNMNV1RgyW" crossorigin="anonymous"></script>
   <script defer src="./street-map.js?v=1"></script>
   <script defer src="./motion.js?v=5"></script>
-<script defer src="./calendar.js?v=3"></script>
+<script defer src="./calendar.js?v=4"></script>
 </body>
 </html>
