@@ -16,3 +16,6 @@ Use native semantics where possible. Keyboard operability, visible focus, access
 
 ## Implementation guidance
 Adapt the contract to platform idioms; preserve documented semantics and behavior. Add component-specific interaction tests before publishing.
+
+## Motion and segmented appearance
+The segmented variant uses an equal-width sliding semantic surface indicator and a muted track. The selected panel enters with a short directional fade. Preserve the underline variant, keyboard navigation and hidden inactive panels. Disable transitions for reduced motion or `data-motion="off"`.

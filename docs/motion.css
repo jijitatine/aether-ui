@@ -1,0 +1,16 @@
+/* Aether Motion — consumes existing core and semantic tokens. */
+:root{--motion-ease:cubic-bezier(.2,.8,.2,1);--motion-stagger:calc(var(--aether-duration-fast)/3);--motion-offset:var(--aether-spacing-8)}
+.tabs.segmented{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:var(--aether-spacing-4);border:0;border-radius:var(--aether-radius-16);background:var(--aether-semantic-surface-muted);isolation:isolate}
+.tabs.segmented::before{content:"";position:absolute;z-index:-1;inset-block:var(--aether-spacing-4);inset-inline-start:var(--aether-spacing-4);width:calc((100% - 2 * var(--aether-spacing-4))/3);border-radius:var(--aether-radius-10);background:var(--aether-semantic-surface);box-shadow:var(--aether-shadow-card);transform:translateX(calc(var(--tab-index,0)*100%));transition:transform var(--aether-duration-slow) var(--motion-ease)}
+.tabs.segmented button{min-height:44px;padding:var(--aether-spacing-8);overflow-wrap:anywhere;border-radius:var(--aether-radius-10)}
+.tabs.segmented button[aria-selected=true]::after{content:none}
+.tabs.segmented button:focus-visible{outline:2px solid var(--aether-semantic-accent);outline-offset:-2px}
+.tabs-stage .tab-panel{margin-top:var(--aether-spacing-12);padding:var(--aether-spacing-20);border:1px solid var(--aether-semantic-border);border-radius:var(--aether-radius-16);background:var(--aether-semantic-surface);min-height:145px}
+.motion-metric{font-size:var(--aether-fontSize-heading-lg,28px);font-weight:650;margin-block:var(--aether-spacing-8)}
+.motion-panel-enter{animation:aether-panel var(--aether-duration-slow) var(--motion-ease) both}
+.aether-motion-row{animation:aether-row var(--aether-duration-slow) var(--motion-ease) both;animation-delay:calc(var(--motion-index,0)*var(--motion-stagger))}
+@keyframes aether-row{from{opacity:0;transform:translateY(var(--motion-offset))}to{opacity:1;transform:translateY(0)}}
+@keyframes aether-panel{from{opacity:0;transform:translateX(calc(var(--motion-direction,1)*var(--aether-spacing-12)))}to{opacity:1;transform:translateX(0)}}
+[data-motion="off"] :is(.aether-motion-row,.motion-panel-enter){animation:none}
+[data-motion="off"] .tabs.segmented::before{transition:none}
+@media(prefers-reduced-motion:reduce){.aether-motion-row,.motion-panel-enter{animation:none}.tabs.segmented::before{transition:none}}

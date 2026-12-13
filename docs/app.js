@@ -165,11 +165,22 @@ import { createToast } from './toast.js';
   if (tabList) {
     const tabs = [...tabList.querySelectorAll('[role="tab"]')];
     const selectTab = (tab) => {
+      const previous = tabs.findIndex(item => item.getAttribute("aria-selected") === "true");
+      const next = tabs.indexOf(tab);
+      if (tab.disabled || next === previous) return;
+      tabList.style.setProperty("--tab-index", next);
       tabs.forEach((item) => {
         const selected = item === tab;
         item.setAttribute('aria-selected', String(selected));
         item.tabIndex = selected ? 0 : -1;
-        document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+        const panel = document.getElementById(item.getAttribute('aria-controls'));
+        panel.hidden = !selected;
+        if (selected) {
+          panel.style.setProperty('--motion-direction', next > previous ? '1' : '-1');
+          panel.classList.remove('motion-panel-enter');
+          void panel.offsetWidth;
+          panel.classList.add('motion-panel-enter');
+        }
       });
       tab.focus();
     };
