@@ -24,3 +24,5 @@ starts a draft and the second completes it. Reverse selections are normalized in
 chronological order. Highlight the endpoints and days between them. Confirm only a
 complete draft. Dismissal preserves the previously confirmed selection.
 Keyboard navigation follows the DatePicker calendar.
+
+Use Aether calendar controls for both endpoints or the shared range popover; do not invoke native browser date pickers.

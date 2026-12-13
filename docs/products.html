@@ -45,14 +45,14 @@
             <div class="date-time-field">
               <label for="date-from">Du</label>
               <div class="date-time-control">
-                <input type="date" id="date-from" aria-describedby="date-error">
+                <input type="text" hidden id="date-from" aria-describedby="date-error"><button type="button" class="date-time-control calendar-trigger" data-calendar="single" data-calendar-input="date-from" aria-label="Choisir une date" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false"><span data-calendar-value data-empty>Choisir une date</span></button>
                 <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
               </div>
             </div>
             <div class="date-time-field">
               <label for="date-to">Au</label>
               <div class="date-time-control">
-                <input type="date" id="date-to" aria-describedby="date-error">
+                <input type="text" hidden id="date-to" aria-describedby="date-error"><button type="button" class="date-time-control calendar-trigger" data-calendar="single" data-calendar-input="date-to" aria-label="Choisir une date" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false"><span data-calendar-value data-empty>Choisir une date</span></button>
                 <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
               </div>
             </div>
@@ -174,5 +174,23 @@
       </div>
     </form>
   </dialog>
+<div class="calendar-popover" id="calendar-dialog" role="dialog" hidden aria-labelledby="calendar-title" aria-describedby="calendar-hint">
+    <h2 id="calendar-title"></h2>
+    <p id="calendar-hint" aria-live="polite"></p>
+    <div class="calendar-toolbar">
+      <button class="button ghost" type="button" id="calendar-prev" aria-label="Mois précédent"><span class="calendar-chevron" aria-hidden="true"></span></button>
+      <h3 id="calendar-month" aria-live="polite"></h3>
+      <button class="button ghost" type="button" id="calendar-next" aria-label="Mois suivant"><span class="calendar-chevron" aria-hidden="true"></span></button>
+    </div>
+    <table class="calendar-grid" role="grid" aria-labelledby="calendar-month">
+      <thead><tr><th scope="col" abbr="Lundi">Lu</th><th scope="col" abbr="Mardi">Ma</th><th scope="col" abbr="Mercredi">Me</th><th scope="col" abbr="Jeudi">Je</th><th scope="col" abbr="Vendredi">Ve</th><th scope="col" abbr="Samedi">Sa</th><th scope="col" abbr="Dimanche">Di</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="calendar-actions">
+      <button class="button ghost" id="calendar-cancel" type="button">Annuler</button>
+      <button class="button primary" id="calendar-apply" type="button">Valider</button>
+    </div>
+  </div>
+<script defer src="./calendar.js?v=1"></script>
 </body>
 </html>

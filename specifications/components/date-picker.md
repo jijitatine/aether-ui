@@ -32,3 +32,5 @@ Start focus on the selected day or today. Arrow keys move by day or week, Home a
 move within the week, Page Up and Down switch months, and Shift with Page Up or Down
 switches years. Escape and Cancel discard draft changes and restore trigger focus. Clicking or
 tabbing away also dismisses the draft and leaves focus at its destination.
+
+Use the Aether calendar popover for date selection rather than native browser date inputs. Store the selected date as ISO YYYY-MM-DD.
