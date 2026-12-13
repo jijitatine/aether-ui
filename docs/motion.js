@@ -25,3 +25,34 @@
     demo.querySelector('.component-heading').append(button);
   }
 })();
+
+(() => {
+  const groups = [...document.querySelectorAll('.card-stage, #chart')];
+  const replay = group => {
+    const cards = [...group.querySelectorAll('.sample-card')];
+    group.classList.remove('motion-chart');
+    cards.forEach(card => card.classList.remove('aether-motion-enter'));
+    void group.offsetWidth;
+    cards.forEach((card,index) => {card.style.setProperty('--motion-index',Math.min(index,6));card.classList.add('aether-motion-enter');});
+    if(group.id==='chart') group.classList.add('motion-chart');
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if(entry.isIntersecting){replay(entry.target);observer.unobserve(entry.target);}
+    }),{threshold:.15});
+    groups.forEach(group=>observer.observe(group));
+  }
+  const toggle=document.querySelector('[data-motion-toggle]');
+  toggle?.addEventListener('change',()=>{document.documentElement.dataset.motion=toggle.checked?'on':'off';});
+  document.querySelector('[data-motion-replay]')?.addEventListener('click',()=>{
+    groups.forEach(replay);
+    const skeleton=document.querySelector('.motion-skeleton');
+    skeleton?.classList.remove('is-running');
+    if(skeleton){void skeleton.offsetWidth;skeleton.classList.add('is-running');}
+  });
+  document.querySelectorAll('#card,#chart').forEach(section=>{
+    const button=document.createElement('button');button.type='button';button.className='button secondary small';button.textContent='Rejouer';
+    button.addEventListener('click',()=>replay(section.id==='card'?section.querySelector('.card-stage'):section));
+    section.querySelector('.component-heading')?.append(button);
+  });
+})();

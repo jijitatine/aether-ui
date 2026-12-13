@@ -14,12 +14,16 @@ export function createToast() {
   const toastIcons = { info: 'i', success: '✓', warning: '!', danger: '×' };
   let toastTimer;
   let toastTrigger;
+  let exitTimer;
 
   const hideToast = () => {
     clearTimeout(toastTimer);
     const restoreFocus = toast.contains(document.activeElement);
-    toast.hidden = true;
     if (restoreFocus && toastTrigger?.isConnected) toastTrigger.focus();
+    clearTimeout(exitTimer);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || toast.closest('[data-motion="off"]')) { toast.hidden = true; return; }
+    toast.classList.add("motion-exit");
+    exitTimer = setTimeout(() => { toast.hidden = true; toast.classList.remove("motion-exit"); }, 120);
   };
 
   const scheduleToastDismissal = () => {
@@ -31,6 +35,8 @@ export function createToast() {
   };
 
   const showToast = (trigger, tone, title, message = '') => {
+    clearTimeout(exitTimer);
+    toast.classList.remove("motion-exit");
     toastTrigger = trigger;
     toast.dataset.tone = tone;
     toast.querySelector('.feedback-icon').textContent = toastIcons[tone];

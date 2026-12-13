@@ -14,3 +14,34 @@
 [data-motion="off"] :is(.aether-motion-row,.motion-panel-enter){animation:none}
 [data-motion="off"] .tabs.segmented::before{transition:none}
 @media(prefers-reduced-motion:reduce){.aether-motion-row,.motion-panel-enter{animation:none}.tabs.segmented::before{transition:none}}
+
+/* Shared component entrances; no layout or interaction delays. */
+.aether-motion-enter{animation:aether-row var(--aether-duration-slow) var(--motion-ease) both;animation-delay:calc(var(--motion-index,0)*var(--motion-stagger))}
+.select-popover:not([hidden]),.combobox-popover:not([hidden]),.action-menu-popup:not([hidden]){animation:aether-pop var(--aether-duration-normal) var(--motion-ease) both;transform-origin:top center}
+.pagination-size .select-popover{transform-origin:bottom center}
+dialog[open]:not(.drawer){animation:aether-pop var(--aether-duration-slow) var(--motion-ease) both}
+dialog[open]::backdrop{animation:aether-fade var(--aether-duration-normal) ease both}
+[data-stepper-panel]:not([hidden]){animation:aether-row var(--aether-duration-normal) var(--motion-ease) both}
+.feedback-toast:not([hidden]){animation:aether-row var(--aether-duration-slow) var(--motion-ease) both}
+.feedback-toast.motion-exit{animation:aether-out var(--aether-duration-fast) ease both;pointer-events:none}
+.button:not(:disabled):active{transform:scale(.97)}
+details[open] > :not(summary){animation:aether-row var(--aether-duration-normal) var(--motion-ease) both}
+@media(max-width:860px){.sidebar{transition:transform var(--aether-duration-slow) var(--motion-ease)}}
+.motion-chart .chart-bar{animation:aether-grow var(--aether-duration-slow) var(--motion-ease) both;transform-origin:left center}
+.motion-chart .chart-line{stroke-dasharray:500;animation:aether-draw calc(var(--aether-duration-slow)*2) var(--motion-ease) both}
+.motion-chart .chart-donut{animation:aether-pop var(--aether-duration-slow) var(--motion-ease) both}
+.motion-skeleton{display:grid;gap:var(--aether-spacing-12);padding:var(--aether-spacing-16);border-radius:var(--aether-radius-16);background:var(--aether-semantic-surface)}
+.motion-skeleton span{display:block;height:var(--aether-spacing-16);border-radius:var(--aether-radius-6);background:linear-gradient(100deg,var(--aether-semantic-surface-muted) 20%,var(--aether-semantic-border) 50%,var(--aether-semantic-surface-muted) 80%);background-size:220% 100%}
+.motion-skeleton.is-running span{animation:aether-shimmer 1.2s linear 3}
+.motion-controls{display:flex;flex-wrap:wrap;gap:var(--aether-spacing-8);align-items:center;margin-block:var(--aether-spacing-16)}
+@keyframes aether-pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes aether-fade{from{opacity:0}to{opacity:1}}
+@keyframes aether-out{to{opacity:0;transform:translateY(var(--motion-offset))}}
+@keyframes aether-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aether-draw{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}
+@keyframes aether-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.aether-motion-enter,.select-popover,.combobox-popover,.action-menu-popup,dialog[open],dialog[open]::backdrop,[data-stepper-panel],.feedback-toast,details[open]>:not(summary),.motion-chart .chart-bar,.motion-chart .chart-line,.motion-chart .chart-donut,.motion-skeleton span{animation:none!important}.sidebar,.button,.motion-demo i{transition:none!important}.button:active{transform:none!important}}
+[data-motion="off"] :is(.aether-motion-enter,.select-popover,.combobox-popover,.action-menu-popup,dialog[open],[data-stepper-panel],.feedback-toast,details[open]>:not(summary),.motion-chart .chart-bar,.motion-chart .chart-line,.motion-chart .chart-donut,.motion-skeleton span){animation:none!important}
+[data-motion="off"] dialog[open]::backdrop{animation:none!important}
+[data-motion="off"] :is(.sidebar,.button,.motion-demo i){transition:none!important}
+[data-motion="off"] .button:active{transform:none!important}
