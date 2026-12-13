@@ -15,3 +15,5 @@ Use the semantic surface, border and text, the glass shadow token, and the norma
 
 ## Closing motion
 Reverse the opening slide on desktop and mobile while fading the backdrop tint and blur. Use the slow duration token and restore native focus when closed. Reduced motion closes immediately.
+
+Closing uses a dedicated 350 ms slide-out animation: toward the right on desktop and toward the bottom on narrow screens, with simultaneous backdrop fade and blur removal. Keep the dialog open until the exit completes; skip motion when reduced motion is requested.

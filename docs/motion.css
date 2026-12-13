@@ -71,3 +71,14 @@ dialog.drawer[open].motion-closing{animation:drawer-slide-in var(--aether-durati
 @media(prefers-reduced-motion:reduce){dialog.drawer[open],dialog.drawer[open].motion-closing,.combobox-popup,.calendar-popover{animation:none!important}.sidebar-backdrop{transition:none!important}}
 [data-motion="off"] :is(dialog.drawer[open],.combobox-popup,.calendar-popover){animation:none!important}
 [data-motion="off"] .sidebar-backdrop{transition:none!important}
+
+/* Drawer exit has its own animation name so closing always starts a new animation. */
+@keyframes aether-drawer-slide-out { from { transform:translateX(0); } to { transform:translateX(100%); } }
+@keyframes aether-drawer-sheet-out { from { transform:translateY(0); } to { transform:translateY(100%); } }
+@keyframes aether-drawer-backdrop-out {
+ from { background-color:color-mix(in srgb,var(--aether-semantic-background) 46%,transparent); -webkit-backdrop-filter:blur(var(--aether-glass-blur-small)); backdrop-filter:blur(var(--aether-glass-blur-small)); }
+ to { background-color:transparent; -webkit-backdrop-filter:blur(0px); backdrop-filter:blur(0px); }
+}
+dialog.drawer[open].motion-closing { animation:aether-drawer-slide-out var(--aether-duration-normal) cubic-bezier(.4,0,.2,1) both; }
+dialog.drawer[open].motion-closing::backdrop { animation:aether-drawer-backdrop-out var(--aether-duration-normal) ease both; }
+@media(max-width:38rem){dialog.drawer[open].motion-closing{animation-name:aether-drawer-sheet-out}}
