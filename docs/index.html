@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./tokens.css?v=motion4">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css"
     integrity="sha384-Nq6PQ+9vJPvw7U/VfDELyrWoGQMsy0gi6QShhaSrGzkpF5KkM40csg2leky+YMTd" crossorigin="anonymous">
-  <link rel="stylesheet" href="./styles.css?v=calendar4">
+  <link rel="stylesheet" href="./styles.css?v=time1">
   <link rel="stylesheet" href="./motion.css?v=5">
 </head>
 <body>
@@ -352,11 +352,11 @@
                 <small id="booking-date-error" hidden></small>
               </div>
               <div class="date-time-field">
-                <label for="booking-time">Heure</label>
-                <div class="date-time-control">
-                  <input id="booking-time" type="time" name="time" required aria-describedby="booking-time-error">
-                  <span class="date-time-icon date-time-icon-clock" aria-hidden="true"></span>
-                </div>
+                <label id="booking-time-label" for="booking-time-trigger">Heure</label>
+                <input id="booking-time" type="hidden" name="time" aria-describedby="booking-time-error">
+                <button id="booking-time-trigger" type="button" class="date-time-control calendar-trigger" data-time-input="booking-time" aria-haspopup="dialog" aria-controls="aether-time-popover" aria-expanded="false" aria-labelledby="booking-time-label booking-time-value" aria-describedby="booking-time-error">
+                  <span id="booking-time-value" data-calendar-value data-empty>Choisir une heure</span><span class="date-time-icon date-time-icon-clock" aria-hidden="true"></span>
+                </button>
                 <small id="booking-time-error" hidden></small>
               </div>
             </div>
@@ -868,11 +868,18 @@
       <button class="button primary" id="calendar-apply" type="button">Valider</button>
     </div>
   </div>
-  <script type="module" src="./app.js?v=calendar3"></script>
+  <script type="module" src="./app.js?v=time1"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"
     integrity="sha384-/L1njH4bbgNt9Uk3HwJ272N9fxJzRBQCxhtwGkZiqgl+Nxpq2ETUNZhNMNV1RgyW" crossorigin="anonymous"></script>
   <script defer src="./street-map.js?v=1"></script>
   <script defer src="./motion.js?v=5"></script>
 <script defer src="./calendar.js?v=4"></script>
+<div id="aether-time-popover" class="calendar-popover aether-time-popover" role="dialog" aria-labelledby="aether-time-title" hidden>
+  <h2 id="aether-time-title">Choisir une heure</h2>
+  <div class="time-wheel-labels" aria-hidden="true"><span>Heures</span><span>Minutes</span></div>
+  <div class="time-wheels"><div class="time-wheel" data-wheel="hour" role="listbox" aria-label="Heures" tabindex="0"></div><span class="time-colon" aria-hidden="true">:</span><div class="time-wheel" data-wheel="minute" role="listbox" aria-label="Minutes" tabindex="0"></div></div>
+  <div class="calendar-actions"><button type="button" class="button ghost" data-time-cancel>Annuler</button><button type="button" class="button primary" data-time-apply>Valider</button></div>
+</div>
+<script defer src="./time-picker.js?v=1"></script>
 </body>
 </html>

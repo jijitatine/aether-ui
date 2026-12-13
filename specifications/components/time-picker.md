@@ -10,11 +10,10 @@ Select one local clock time for a form.
 | `value` | A local time (`HH:mm` at minute precision) or an empty value. |
 | `min`, `max` | Optional inclusive bounds in the same time format. |
 | `step` | Optional increment in seconds on the web. The default is 60 seconds. |
-| `required`, `disabled`, `readOnly` | Native form states where supported by the platform. |
+| `required`, `disabled`, `readOnly` | Form states exposed on the visible trigger; validate the stored value in the application. |
 | `description`, `error` | Optional instructions or a validation message associated with the field. |
 
-Use a native time input on the web and the platform time picker in native apps.
-Respect the platform’s 12-hour or 24-hour display. Store a local clock time without
+Use the Aether time wheel popover on the web, with hour and minute columns, a central selection band, and explicit Cancel/Apply actions. The web demo uses 24-hour display and minute precision. Native apps may use their platform picker. Store a local clock time without
 a time zone. When scheduling an instant, resolve the date, time, and applicable
 time zone in the application. Use seconds in the value only when the use case
 requires sub-minute precision.

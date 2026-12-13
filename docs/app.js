@@ -292,7 +292,7 @@ import { createToast } from './toast.js';
     const end=form.elements.namedItem(isRange?'end':'time');
     const result=form.querySelector('output');
     const formatDate=new Intl.DateTimeFormat(root.lang,{dateStyle:'long',timeZone:'UTC'});
-    const control=input=>document.querySelector('[data-calendar-input="'+input.id+'"]')||input;
+    const control=input=>document.querySelector('[data-calendar-input="'+input.id+'"],[data-time-input="'+input.id+'"]')||input;
     function error(input,text){
       const target=control(input), message=document.getElementById(input.getAttribute('aria-describedby'));
       if(text)target.setAttribute('aria-invalid','true');else target.removeAttribute('aria-invalid');
