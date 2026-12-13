@@ -3,7 +3,7 @@ import { setupPagination } from './pagination.js?v=2';
 import { setupBulkActions } from './bulk-actions.js';
 import { setupStepper, updateStepperSummary } from './stepper.js';
 import { setupCombobox } from './combobox.js';
-import { createToast } from './toast.js?v=7';
+import { createToast } from './toast.js';
 
 (() => {
   const examples = [
