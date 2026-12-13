@@ -82,3 +82,15 @@ dialog.drawer[open].motion-closing{animation:drawer-slide-in var(--aether-durati
 dialog.drawer[open].motion-closing { animation:aether-drawer-slide-out var(--aether-duration-normal) cubic-bezier(.4,0,.2,1) both; }
 dialog.drawer[open].motion-closing::backdrop { animation:aether-drawer-backdrop-out var(--aether-duration-normal) ease both; }
 @media(max-width:38rem){dialog.drawer[open].motion-closing{animation-name:aether-drawer-sheet-out}}
+
+/* Dialog exit uses distinct keyframes to restart independently of entrance. */
+@keyframes aether-dialog-out {
+ from { opacity:1; transform:none; }
+ to { opacity:0; transform:translateY(12px) scale(.95); }
+}
+dialog[open].motion-closing:not(.drawer) {
+ animation:aether-dialog-out var(--aether-duration-normal) cubic-bezier(.4,0,.2,1) both;
+}
+dialog[open].motion-closing:not(.drawer)::backdrop {
+ animation:aether-drawer-backdrop-out var(--aether-duration-normal) ease both;
+}

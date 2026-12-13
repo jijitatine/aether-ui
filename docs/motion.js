@@ -66,7 +66,7 @@
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || dialog.closest('[data-motion="off"]')) { nativeClose(...args); return; }
       closing = true;
       dialog.classList.add('motion-closing');
-      const duration = parseFloat(getComputedStyle(dialog).getPropertyValue(dialog.classList.contains('drawer') ? '--aether-duration-normal' : '--aether-duration-slow')) || (dialog.classList.contains('drawer') ? 350 : 500);
+      const duration = parseFloat(getComputedStyle(dialog).getPropertyValue('--aether-duration-normal')) || 350;
       timer = setTimeout(() => {
         if (dialog.open) nativeClose(...args);
         dialog.classList.remove('motion-closing');
