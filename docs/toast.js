@@ -5,9 +5,36 @@ export function createToast() {
   const [status, urgent, stack] = container.children;
   const icons = {info:'i',success:'✓',warning:'!',danger:'×'};
   const queue = [];
+  const wallet = document.createElement('div');
+  wallet.className = 'toast-wallet';
+  wallet.hidden = true;
+  stack.after(wallet);
+  const dock = document.createElement('div');
+  dock.className = 'toast-dock';
+  stack.before(dock);
+  dock.append(stack,wallet);
+  function renderWallet(){
+    wallet.hidden = !queue.length;
+    wallet.replaceChildren();
+    for(let i=0;i<Math.min(queue.length,3);i++){
+      const card=document.createElement('div');
+      card.className='toast-wallet-card';
+      card.style.setProperty('--wallet-depth',i);
+      card.dataset.tone=queue[i].tone;
+      card.setAttribute('aria-hidden','true');
+      wallet.append(card);
+    }
+    if(queue.length){
+      const count=document.createElement('span');
+      count.className='toast-wallet-count';
+      count.textContent=queue.length+' notification'+(queue.length>1?'s':'')+' en attente';
+      wallet.append(count);
+    }
+  }
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
   function drain() {
     while (stack.children.length < 3 && queue.length) mount(queue.shift());
+    renderWallet();
   }
   function mount({trigger,tone,title,message}) {
     const toast = document.createElement('div');

@@ -109,3 +109,14 @@ dialog[open].motion-closing:not(.drawer)::backdrop {
 .toast-stack{position:fixed;z-index:200;inset-inline-end:max(var(--aether-spacing-16),env(safe-area-inset-right));inset-block-end:max(var(--aether-spacing-16),env(safe-area-inset-bottom));inline-size:min(26rem,calc(100% - max(var(--aether-spacing-16),env(safe-area-inset-left)) - max(var(--aether-spacing-16),env(safe-area-inset-right))));display:flex;flex-direction:column;gap:8px;max-block-size:calc(100dvh - 48px);pointer-events:none}
 .toast-stack .feedback-toast{position:relative;inset:auto;inline-size:100%;flex-shrink:1;min-block-size:0;pointer-events:auto;touch-action:pan-y;box-sizing:border-box}
 .toast-stack:empty{display:none}
+
+/* Wallet-style preview of queued notifications. */
+.toast-dock{position:fixed;z-index:200;inset-inline-end:max(var(--aether-spacing-16),env(safe-area-inset-right));inset-block-end:max(var(--aether-spacing-16),env(safe-area-inset-bottom));inline-size:min(26rem,calc(100% - max(var(--aether-spacing-16),env(safe-area-inset-left)) - max(var(--aether-spacing-16),env(safe-area-inset-right))));pointer-events:none}
+.toast-dock .toast-stack{position:relative;inset:auto;inline-size:100%;max-block-size:calc(100dvh - 100px)}
+.toast-wallet{display:flex;flex-direction:column;align-items:center;margin-top:-1px;position:relative;z-index:-1}
+.toast-wallet[hidden]{display:none}
+.toast-wallet-card{box-sizing:border-box;width:calc(94% - var(--wallet-depth)*6%);height:8px;border:1px solid var(--aether-semantic-glass-border);border-top:0;border-radius:0 0 12px 12px;background:var(--aether-semantic-glass-surface-strong);box-shadow:0 3px 8px #00000012;animation:aether-wallet-in 250ms ease-out both}
+.toast-wallet-count{font-size:12px;color:var(--aether-semantic-text-secondary);margin-top:5px;text-align:center}
+@keyframes aether-wallet-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.toast-wallet-card{animation:none}}
+[data-motion="off"] .toast-wallet-card{animation:none}
