@@ -1023,6 +1023,54 @@ dialog{background:linear-gradient(150deg,var(--aether-semantic-glass-highlight),
   gap: var(--aether-spacing-8);
 }
 
+/* Keep the complete month and both actions visible without a nested scroll area. */
+#calendar-dialog {
+  max-block-size: none;
+  overflow: visible;
+}
+
+@media (max-height: 34rem) {
+  #calendar-dialog {
+    padding: var(--aether-spacing-8);
+    line-height: 1.25;
+  }
+  #calendar-dialog h2 { font-size: var(--aether-fontSize-heading-sm); }
+  #calendar-dialog p {
+    min-block-size: 0;
+    margin-block: var(--aether-spacing-4);
+    font-size: var(--aether-fontSize-small);
+  }
+  #calendar-dialog .calendar-grid { margin-block: var(--aether-spacing-4); }
+  #calendar-dialog .calendar-grid th { padding-block: 0; }
+  #calendar-dialog .calendar-grid button { min-block-size: var(--aether-spacing-32); }
+  #calendar-dialog :is(.calendar-toolbar, .calendar-actions) .button {
+    min-block-size: var(--aether-button-height-small);
+  }
+}
+
+@media (max-height: 23rem) and (min-width: 33rem) {
+  #calendar-dialog:not([hidden]) {
+    display: grid;
+    inline-size: 36rem;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas:
+      "toolbar title"
+      "grid hint"
+      "grid actions";
+    align-items: start;
+    gap: var(--aether-spacing-4) var(--aether-spacing-12);
+  }
+  #calendar-dialog h2 { grid-area: title; }
+  #calendar-dialog p { grid-area: hint; }
+  #calendar-dialog .calendar-toolbar { grid-area: toolbar; }
+  #calendar-dialog .calendar-grid { grid-area: grid; }
+  #calendar-dialog .calendar-actions { grid-area: actions; }
+}
+
+@media (max-height: 23rem) {
+  #calendar-dialog .calendar-grid button { min-block-size: var(--aether-spacing-24); }
+}
+
 /* Chip */
 .chip-examples {
   display: grid;

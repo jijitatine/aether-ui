@@ -27,7 +27,6 @@
     let end;
     const hasNativePopover = typeof calendar.showPopover === 'function';
     const viewport = window.visualViewport;
-    const topbar = document.querySelector('.topbar');
     if (hasNativePopover) calendar.popover = 'manual';
 
     function positionCalendar() {
@@ -38,21 +37,23 @@
       const { left, top, bottom } = trigger.getBoundingClientRect();
       const viewportLeft = (viewport?.offsetLeft ?? 0) + edge;
       const viewportTop = (viewport?.offsetTop ?? 0) + edge;
-      const viewportRight = viewportLeft + (viewport?.width ?? root.clientWidth) - 2 * edge;
-      const viewportBottom = viewportTop + (viewport?.height ?? root.clientHeight) - 2 * edge;
-      const visibleTop = Math.max(viewportTop, (topbar?.getBoundingClientRect().bottom ?? 0) + edge);
+      const viewportWidth = (viewport?.width ?? root.clientWidth) - 2 * edge;
+      const viewportHeight = (viewport?.height ?? root.clientHeight) - 2 * edge;
+      const viewportRight = viewportLeft + viewportWidth;
+      const viewportBottom = viewportTop + viewportHeight;
 
-      calendar.style.maxWidth = `${Math.max(0, viewportRight - viewportLeft)}px`;
-      const below = Math.max(0, viewportBottom - Math.max(bottom + edge, visibleTop));
-      const above = Math.max(0, Math.min(top - edge, viewportBottom) - visibleTop);
-      const naturalHeight = calendar.scrollHeight + calendar.offsetHeight - calendar.clientHeight;
-      const openAbove = below < naturalHeight && above > below;
-      calendar.dataset.placement = openAbove ? 'above' : 'below';
-      calendar.style.maxHeight = `${openAbove ? above : below}px`;
+      calendar.style.maxWidth = `${Math.max(0, viewportWidth)}px`;
+      const height = calendar.offsetHeight;
+      const below = bottom + edge;
+      const above = top - edge - height;
+      const fitsBelow = below >= viewportTop && below + height <= viewportBottom;
+      const fitsAbove = above >= viewportTop && top - edge <= viewportBottom;
+      const placement = fitsBelow ? 'below' : fitsAbove ? 'above' : 'floating';
+      calendar.dataset.placement = placement;
+      const desiredTop = placement === 'above' ? above : below;
       calendar.style.left = `${Math.max(viewportLeft, Math.min(left, viewportRight - calendar.offsetWidth))}px`;
-      calendar.style.top = `${openAbove
-        ? Math.min(top - edge, viewportBottom) - calendar.offsetHeight
-        : Math.max(bottom + edge, visibleTop)}px`;
+      // Use the entire viewport when neither side of the trigger has enough room.
+      calendar.style.top = `${Math.max(viewportTop, Math.min(desiredTop, viewportBottom - height))}px`;
     }
 
     function finishClose() {
@@ -146,7 +147,7 @@
         : range ? 'Choisissez la date de début.' : 'Choisissez un jour.';
       if (hint.textContent !== message) hint.textContent = message;
       positionCalendar();
-      if (focusDay) (weeks.querySelector('[tabindex="0"]') || apply).focus();
+      if (focusDay) (weeks.querySelector('[tabindex="0"]') || calendar.querySelector('#calendar-prev')).focus({preventScroll:true});
     }
 
     document.querySelectorAll('[data-calendar]').forEach((button) => {
@@ -173,8 +174,7 @@
         button.setAttribute('aria-expanded', 'true');
         if (hasNativePopover) calendar.showPopover();
         positionCalendar();
-        calendar.scrollTop = 0;
-        (weeks.querySelector('[tabindex="0"]') || apply).focus();
+        (weeks.querySelector('[tabindex="0"]') || calendar.querySelector('#calendar-prev')).focus({preventScroll:true});
       });
     });
 
