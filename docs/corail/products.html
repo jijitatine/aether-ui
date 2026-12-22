@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Une liste de produits interactive construite avec Aether UI.">
+  <title>Aether UI · Corail | Produits</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../tokens.css?v=motion4">
+  <link rel="stylesheet" href="./styles.css?v=corail5">
+  <link rel="stylesheet" href="../products.css?v=radio-v1">
+  <script type="module" src="./products.js?v=corail13"></script>
+  <link rel="stylesheet" href="../motion.css?v=wallet14">
+  <script defer src="./motion.js?v=corail12"></script>
+  <link rel="stylesheet" href="./corail.css?v=14b">
+</head>
+<body class="catalog">
+  <a class="skip-link" href="#catalog-main">Aller au catalogue</a>
+  <header class="catalog-nav">
+    <a class="brand" href="./index.html#patterns"><span class="brand-mark" aria-hidden="true"><span></span></span>Aether UI · Corail</a>
+    <button id="catalog-theme" class="button ghost" type="button">Thème sombre</button>
+  </header>
+  <main class="catalog-main" id="catalog-main" tabindex="-1">
+    <a class="catalog-back" href="./index.html#patterns">← Patterns</a>
+    <header class="catalog-heading">
+      <div><h1>Liste de produits</h1><p>Recherchez, filtrez et gérez les articles du catalogue.</p></div>
+      <button class="button primary" id="add-product" type="button"><span aria-hidden="true">+</span> Ajouter un produit</button>
+    </header>
+
+    <div class="combobox">
+  <label for="product-lookup">Accès rapide à un produit</label>
+  <input id="product-lookup" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="product-lookup-options" autocomplete="off" placeholder="Nom ou référence">
+  <div class="combobox-popup" hidden>
+    <ul id="product-lookup-options" role="listbox" aria-label="Suggestions"></ul>
+    <p hidden>Aucun produit trouvé.</p>
+  </div>
+  <span class="sr-only" role="status"></span>
+</div>
+
+    <section class="catalog-panel" aria-label="Catalogue">
+      <form id="filters" class="catalog-filters" novalidate>
+        <div class="catalog-field catalog-search"><label for="product-search">Rechercher</label><input type="search" id="product-search" placeholder="Nom, référence ou catégorie" autocomplete="off"></div>
+        <fieldset>
+          <legend>Période d’ajout</legend>
+          <div class="catalog-dates">
+            <div class="date-time-field">
+              <label id="date-from-label" for="date-from-trigger">Du</label>
+              <input type="hidden" id="date-from" aria-describedby="date-error"><button id="date-from-trigger" class="date-time-control calendar-trigger" type="button" data-calendar="single" data-calendar-input="date-from" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false" aria-labelledby="date-from-label date-from-value" aria-describedby="date-error">
+                  <span id="date-from-value" data-calendar-value data-empty>Choisir une date</span>
+                  <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="date-time-field">
+              <label id="date-to-label" for="date-to-trigger">Au</label>
+              <input type="hidden" id="date-to" aria-describedby="date-error"><button id="date-to-trigger" class="date-time-control calendar-trigger" type="button" data-calendar="single" data-calendar-input="date-to" aria-haspopup="dialog" aria-controls="calendar-dialog" aria-expanded="false" aria-labelledby="date-to-label date-to-value" aria-describedby="date-error">
+                  <span id="date-to-value" data-calendar-value data-empty>Choisir une date</span>
+                  <span class="date-time-icon date-time-icon-calendar" aria-hidden="true"></span>
+                </button>
+            </div>
+          </div>
+        </fieldset>
+        <button type="reset" class="button ghost">Réinitialiser</button>
+        <p id="date-error" class="catalog-error" role="status" hidden></p>
+      </form>
+      <p id="catalog-count" role="status" class="catalog-count"></p>
+      <div class="table-wrap" role="region" aria-label="Tableau des produits" tabindex="0">
+        <table class="data-table catalog-table" id="catalog-table">
+          <caption class="sr-only">Produits du catalogue</caption>
+          <thead><tr>
+            <th scope="col"><input class="bulk-checkbox" type="checkbox" data-bulk-all aria-label="Sélectionner tous les produits visibles à archiver"></th>
+            <th scope="col"><button type="button" data-sort="name">Produit <span class="table-sort-icon" aria-hidden="true"></span></button></th>
+            <th scope="col">Catégorie</th><th scope="col">Statut</th>
+            <th scope="col" class="table-number"><button type="button" data-sort="price">Prix <span class="table-sort-icon" aria-hidden="true"></span></button></th>
+            <th scope="col"><button type="button" data-sort="date">Ajouté le <span class="table-sort-icon" aria-hidden="true"></span></button></th>
+          </tr></thead>
+          <tbody id="product-rows"></tbody>
+        </table>
+      </div>
+      <nav class="pagination" id="product-pagination" aria-label="Pagination" hidden>
+  <span class="pagination-range" role="status"></span>
+  <div class="pagination-controls">
+    <button class="button secondary" type="button" data-page-prev aria-label="Page précédente" title="Précédent"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span class="pagination-position"></span>
+    <span class="pagination-pages"></span>
+    <button class="button secondary" type="button" data-page-next aria-label="Page suivante" title="Suivant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="field select-field pagination-size" data-select>
+    <label id="product-pagination-size-label" for="product-pagination-size">Par page</label>
+    <button class="select-trigger" id="product-pagination-size" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="product-pagination-size-options" aria-labelledby="product-pagination-size-label product-pagination-size-value">
+      <span class="select-trigger-content"><span id="product-pagination-size-value" data-select-value>10</span></span>
+      <span class="select-chevron" aria-hidden="true"></span>
+    </button>
+    <div class="select-popover" hidden><div class="select-options" id="product-pagination-size-options" role="listbox" aria-labelledby="product-pagination-size-label">
+      <button class="select-option" type="button" role="option" tabindex="-1" aria-selected="false" data-value="5">5</button>
+      <button class="select-option" type="button" role="option" tabindex="-1" aria-selected="true" data-value="10">10</button>
+      <button class="select-option" type="button" role="option" tabindex="-1" aria-selected="false" data-value="20">20</button>
+    </div></div>
+    <input type="hidden" data-page-size value="10">
+  </div>
+</nav>
+      <div class="bulk-bar bulk-bar-mobile" data-bulk-bar hidden>
+  <strong data-bulk-count></strong>
+  <div class="bulk-buttons">
+    <button class="button ghost" type="button" data-bulk-clear>Annuler la sélection</button>
+    <button class="button primary" type="button" data-bulk-action>Archiver</button>
+  </div>
+</div>
+<span class="sr-only" role="status" data-bulk-status></span>
+<dialog data-bulk-dialog aria-labelledby="product-bulk-title" aria-describedby="product-bulk-description">
+  <form method="dialog">
+    <h2 id="product-bulk-title">Confirmer l’archivage</h2>
+    <p id="product-bulk-description" data-bulk-description></p>
+    <div class="dialog-actions">
+      <button class="button secondary" value="cancel" autofocus>Annuler</button>
+      <button class="button primary" value="archive">Archiver</button>
+    </div>
+  </form>
+</dialog>
+    </section>
+
+    <details class="catalog-demo">
+      <summary>Tester les états de l’exemple</summary>
+      <p>Catalogue fictif. Les modifications durent le temps de la visite.</p>
+      <div class="catalog-actions">
+        <button class="button secondary" type="button" data-preview="loading">Chargement</button>
+        <button class="button secondary" type="button" data-preview="empty">Catalogue vide</button>
+        <button class="button secondary" type="button" data-preview="error">Erreur de chargement</button>
+        <button class="button ghost" type="button" data-preview="ready">Revenir au catalogue</button>
+      </div>
+    </details>
+  </main>
+
+  <dialog id="product-editor" class="drawer" aria-labelledby="editor-title">
+    <form id="product-form" novalidate>
+      <header class="drawer-heading">
+        <div><h2 id="editor-title"></h2><p id="editor-reference"></p></div>
+        <button class="button ghost drawer-close" type="button" id="close-editor" autofocus aria-label="Fermer la fiche">×</button>
+      </header>
+      <nav class="stepper" aria-label="Étapes de création" data-stepper-nav>
+  <ol><li><button class="button secondary" type="button" data-stepper-jump disabled><span aria-hidden="true">1</span> Informations</button></li><li><button class="button secondary" type="button" data-stepper-jump disabled><span aria-hidden="true">2</span> Prix et statut</button></li><li><button class="button secondary" type="button" data-stepper-jump disabled><span aria-hidden="true">3</span> Récapitulatif</button></li></ol>
+  <p data-stepper-position class="stepper-position"></p>
+</nav>
+      <div class="catalog-editor-fields" data-stepper-panel>
+        <div class="catalog-field"><label for="product-name">Nom du produit</label><input id="product-name" name="name" required maxlength="100" aria-describedby="product-name-error"><small class="catalog-error" id="product-name-error" hidden></small></div>
+        <div class="catalog-field"><label for="product-category">Catégorie</label><input id="product-category" name="category" required maxlength="60" aria-describedby="product-category-error"><small class="catalog-error" id="product-category-error" hidden></small></div>
+
+      </div>
+      <div class="catalog-editor-fields" data-stepper-panel>
+        <div class="catalog-field"><label for="product-price">Prix (€)</label><input id="product-price" name="price" type="number" min="0" max="999999.99" step="0.01" required aria-describedby="product-price-error"><small class="catalog-error" id="product-price-error" hidden></small></div>
+        <fieldset class="radio-group radio-group-inline"><legend>Statut</legend>
+          <label class="radio-option"><input type="radio" name="status" value="active" required> Actif</label>
+          <label class="radio-option"><input type="radio" name="status" value="draft"> Brouillon</label>
+          <label class="radio-option"><input type="radio" name="status" value="archived"> Archivé</label>
+        </fieldset>
+      </div>
+      <div data-stepper-panel hidden>
+        <dl class="stepper-review"><div><dt>Nom</dt><dd data-stepper-summary="name"></dd></div><div><dt>Catégorie</dt><dd data-stepper-summary="category"></dd></div><div><dt>Prix</dt><dd data-stepper-summary="price"></dd></div><div><dt>Statut</dt><dd data-stepper-summary="status"></dd></div></dl>
+      </div>
+      <footer class="catalog-actions catalog-editor-actions">
+        <button type="button" class="button ghost catalog-remove" id="delete-product">Supprimer</button>
+        <button type="button" class="button secondary" id="cancel-editor">Annuler</button>
+        <button class="button secondary" type="button" data-stepper-back hidden>Précédent</button>
+        <button class="button primary" type="submit">Enregistrer</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="delete-confirm" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form method="dialog">
+      <h2 id="delete-title">Supprimer ce produit ?</h2>
+      <p id="delete-description"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" value="cancel" autofocus>Annuler</button>
+        <button class="button destructive" value="confirm">Supprimer</button>
+      </div>
+    </form>
+  </dialog>
+<div class="calendar-popover" id="calendar-dialog" role="dialog" hidden aria-labelledby="calendar-title" aria-describedby="calendar-hint">
+    <header class="calendar-heading"><h2 id="calendar-title"></h2>
+    <p id="calendar-hint" aria-live="polite"></p></header>
+    <div class="calendar-toolbar">
+      <button class="button ghost" type="button" id="calendar-prev" aria-label="Mois précédent"><span class="calendar-chevron" aria-hidden="true"></span></button>
+      <h3 id="calendar-month" aria-live="polite"></h3>
+      <button class="button ghost" type="button" id="calendar-next" aria-label="Mois suivant"><span class="calendar-chevron" aria-hidden="true"></span></button>
+    </div>
+    <table class="calendar-grid" role="grid" aria-labelledby="calendar-month">
+      <thead><tr><th scope="col" abbr="Lundi">Lu</th><th scope="col" abbr="Mardi">Ma</th><th scope="col" abbr="Mercredi">Me</th><th scope="col" abbr="Jeudi">Je</th><th scope="col" abbr="Vendredi">Ve</th><th scope="col" abbr="Samedi">Sa</th><th scope="col" abbr="Dimanche">Di</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="calendar-actions">
+      <button class="button ghost" id="calendar-cancel" type="button">Annuler</button>
+      <button class="button primary" id="calendar-apply" type="button">Valider</button>
+    </div>
+  </div>
+<script defer src="./picker-face.js?v=15"></script>
+<script defer src="./calendar.js?v=corail15"></script>
+</body>
+</html>

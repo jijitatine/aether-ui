@@ -7,7 +7,8 @@ other coding agents. Aether UI is an original system, not an Apple component clo
 ## Documentation
 
 - **Visual documentation:** `docs/index.html`
-- **Live site:** <https://jijitatine.github.io/aether-ui/>
+- **Live site (Atlantique):** <https://jijitatine.github.io/aether-ui/>
+- **Corail alternative:** [live component catalogue](https://jijitatine.github.io/aether-ui/corail/) · [theme guide](specifications/themes/corail.md)
 - **AI integration:** [`ai/integration-guide.md`](ai/integration-guide.md)
 - **Agent entry points:** [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md)
 
@@ -52,7 +53,8 @@ packages/angular/       Angular adapter guidance (implementation planned)
 packages/react/         React adapter guidance (implementation planned)
 packages/swift/         SwiftUI adapter guidance (implementation planned)
 ai/                     Agent context, rules, prompts, and review checklist
-docs/                   Complete GitHub Pages documentation
+docs/                   Complete GitHub Pages documentation (Atlantique by default)
+docs/corail/            Alternative Corail documentation and motion prototypes
 apps/playground/        Standalone product-screen demonstration
 scripts/                Token and documentation preparation
 tests/                  Source and generated-output validation
