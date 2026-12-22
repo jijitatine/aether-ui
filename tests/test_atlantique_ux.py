@@ -36,3 +36,11 @@ class AtlantiqueUXTest(unittest.TestCase):
         self.assertEqual(page.count('data-time-minute='), 4)
         self.assertNotIn('data-wheel=', page)
         self.assertEqual(page.count('class="cor-menu-surface"'), 3)
+
+    def test_connected_popovers_do_not_get_legacy_exit_snapshots(self):
+        for folder in (DOCS, DOCS / 'corail'):
+            motion = (folder / 'motion.js').read_text()
+            selector = re.search(r"const selector='([^']+)'", motion).group(1)
+            self.assertEqual(selector, '[data-stepper-panel],.feedback-alert')
+        for name in ('index.html', 'products.html'):
+            self.assertNotIn('./motion.js?v=picker11', (DOCS / name).read_text())

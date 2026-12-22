@@ -90,7 +90,9 @@
 /* Visual-only exit snapshots: original controls hide immediately, preserving
    keyboard, ARIA, focus restoration and rapid reopen behavior. */
 (() => {
-  const selector='.select-popover,.combobox-popup,.action-menu-popup,[data-stepper-panel],.feedback-alert';
+  // Connected selects, comboboxes and menus own their complete exit transition.
+  // Cloning them when hidden would replay their exit after the surface has folded.
+  const selector='[data-stepper-panel],.feedback-alert';
   const snapshots=new WeakMap(), exits=new WeakMap();
   const enabled=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.closest('[data-motion="off"]');
   const capture=el=>{
