@@ -30,3 +30,5 @@ Keep the trigger and each menu item at least 48 px high in the web example.
   an action unless the action itself moves focus to a new context.
 - Keep focus and the expanded state visible in both themes. Hide decorative icons
   from assistive technology.
+
+The menu may expand from the trigger as one connected surface. Keep the active menu above neighboring controls throughout opening and dismissal. Disable interaction with closing items and skip the transition when reduced motion is requested.

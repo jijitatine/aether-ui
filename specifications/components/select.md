@@ -56,6 +56,18 @@ selected-label list to assistive technology.
 Never rely on color alone. Ensure light/dark contrast, preserve a 44 px touch target,
 use semantic tokens, and respect reduced motion and reduced transparency.
 
+## Connected web popup
+
+The web demo unfolds and retracts the popup as an extension of the trigger,
+with one semantic surface and correct stacking order. Prefer the side that
+can hold the full list. On touch layouts, scroll the page upward only when
+neither side fits and the page has room to move. Keep the menu attached and
+wait for the scroll to settle before revealing ordinary lists; adapt to the
+visual viewport when the search keyboard opens. Constrain the list itself if
+the available space remains too small. Contiguous visible selections share
+one background with rounded outer edges, but each option remains separately
+selectable and exposes its state. Filtering preserves hidden selections.
+
 ## Implementation guidance
 Prefer the native platform picker when it offers the better platform experience. Use the
 documented custom listbox only when Aether styling is required, and keep form submission

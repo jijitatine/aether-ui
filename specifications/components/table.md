@@ -43,4 +43,4 @@ The interactive HTML example is in the visual documentation. Framework adapters
 should preserve these semantics using their platform's idioms.
 
 ## Motion
-On initial data arrival or page replacement, visible data rows may enter with a short upward fade and a bounded stagger. Do not animate loading, empty or error placeholders. Do not delay data insertion, focus or announcements. Respect reduced motion and `data-motion="off"`.
+On initial data arrival or page replacement, visible data rows may enter with a short upward fade and a bounded stagger. Loading placeholders may fill in with a bounded stagger and a single light sweep, then remain static. Shape placeholders to the real columns and hide them from assistive technology. Do not animate empty or error placeholders. Do not delay data insertion, focus or announcements. Respect reduced motion and `data-motion="off"`.

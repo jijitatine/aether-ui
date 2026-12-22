@@ -1,8 +1,9 @@
-import { setupSelects } from './select.js';
+import { renderTableLoading, animateTableLoaded } from './table-motion.js?v=ux1';
+import { setupSelects } from './select.js?v=ux1';
 import { setupPagination } from './pagination.js?v=2';
 import { setupBulkActions } from './bulk-actions.js';
 import { setupStepper, updateStepperSummary } from './stepper.js';
-import { setupCombobox } from './combobox.js';
+import { setupCombobox } from './combobox.js?v=ux1';
 import { createToast } from './toast.js?v=wallet13';
 
 (() => {
@@ -230,10 +231,20 @@ import { createToast } from './toast.js?v=wallet13';
     const sortButtons = [...demo.querySelectorAll('[data-table-sort]')];
     const stateButtons = [...demo.querySelectorAll('[data-table-state]')];
     const rows = [...body.rows];
+    let demoState = 'ready';
     const pagination = setupPagination(demo.closest('.doc-section').querySelector('.pagination'), { onChange: renderPage, unit: 'projets' });
 
     function renderPage() {
-      body.replaceChildren(...pagination.slice(body.hidden ? [] : rows));
+      const loading = demoState === 'loading';
+      const wasLoading = body.dataset.corTable === 'loading';
+      const page = pagination.slice(demoState === 'ready' ? rows : []);
+      if (loading) {
+        if (!wasLoading) renderTableLoading(body, 'projects', 2);
+      } else {
+        delete body.dataset.corTable;
+        body.replaceChildren(...page);
+        if (wasLoading && demoState === 'ready') animateTableLoaded(body);
+      }
     }
     renderPage();
     const collator = new Intl.Collator(document.documentElement.lang, { numeric: true });
@@ -276,8 +287,9 @@ import { createToast } from './toast.js?v=wallet13';
       button.addEventListener('click', () => {
         const state = button.dataset.tableState;
         const ready = state === 'ready';
+        demoState = state;
         table.setAttribute('aria-busy', String(state === 'loading'));
-        body.hidden = !ready;
+        body.hidden = !ready && state !== 'loading';
         renderPage();
         sortButtons.forEach((sortButton) => { sortButton.disabled = !ready; });
         stateButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
@@ -333,23 +345,45 @@ import { createToast } from './toast.js?v=wallet13';
     const menu = control.querySelector('[role="menu"]');
     const items = [...menu.querySelectorAll('[role="menuitem"]')];
     const status = control.closest('.action-menu-demo').querySelector('[data-action-menu-status]');
+    const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+      || document.documentElement.dataset.motion === 'off';
+    let closeTimer;
 
     function open(item = items[0]) {
-      menu.hidden = false;
+      clearTimeout(closeTimer);
+      if (menu.hidden) {
+        control.style.setProperty('--cor-menu-folded', trigger.offsetWidth + 'px');
+        control.style.setProperty('--cor-menu-header', trigger.offsetHeight + 'px');
+        control.dataset.connectedMenu = 'primed';
+        menu.hidden = false;
+        control.style.setProperty('--cor-menu-content', menu.offsetHeight + 'px');
+        // Commit the folded geometry before asking CSS to extend it.
+        void control.offsetWidth;
+      }
+      menu.inert = false;
       trigger.setAttribute('aria-expanded', 'true');
-      item.focus();
+      control.dataset.connectedMenu = 'open';
+      item?.focus({preventScroll:true});
     }
 
     function close(restoreFocus = false) {
-      if (menu.hidden) return;
+      if (trigger.getAttribute('aria-expanded') !== 'true') return;
       trigger.setAttribute('aria-expanded', 'false');
-      if (restoreFocus) trigger.focus();
-      menu.hidden = true;
+      if (restoreFocus) trigger.focus({preventScroll:true});
+      menu.inert = true;
+      control.dataset.connectedMenu = 'closing';
+      const finish = () => {
+        menu.hidden = true;
+        menu.inert = false;
+        delete control.dataset.connectedMenu;
+      };
+      if (motionOff()) finish();
+      else closeTimer = setTimeout(finish, 230);
     }
 
     trigger.addEventListener('click', () => {
-      if (menu.hidden) open();
-      else close(true);
+      if (trigger.getAttribute('aria-expanded') === 'true') close(true);
+      else open();
     });
     trigger.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;

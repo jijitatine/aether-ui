@@ -14,6 +14,7 @@
     integrity="sha384-Nq6PQ+9vJPvw7U/VfDELyrWoGQMsy0gi6QShhaSrGzkpF5KkM40csg2leky+YMTd" crossorigin="anonymous">
   <link rel="stylesheet" href="./styles.css?v=calendar-noscr1">
   <link rel="stylesheet" href="./motion.css?v=wallet14">
+  <link rel="stylesheet" href="./interaction-ux.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#content">Aller au contenu</a>
@@ -90,7 +91,7 @@
           <div class="field select-field" data-select data-multiple>
             <label id="demo-delivery-label" for="demo-delivery">Pays livrés</label>
             <button class="select-trigger" id="demo-delivery" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="demo-delivery-options" aria-labelledby="demo-delivery-label demo-delivery-value"><span class="select-trigger-content"><span id="demo-delivery-value" data-select-value data-placeholder-text="Sélectionner des pays">France · Portugal</span></span><span class="select-chevron" aria-hidden="true"></span></button>
-            <div class="select-popover" hidden><div class="select-search"><span aria-hidden="true">⌕</span><input type="search" data-select-search aria-label="Rechercher un pays" aria-controls="demo-delivery-options" placeholder="Rechercher un pays"></div><div class="select-options" id="demo-delivery-options" role="listbox" aria-labelledby="demo-delivery-label" aria-multiselectable="true"><button class="select-option" type="button" role="option" aria-selected="true" data-value="france" data-label="France" data-icon="🇫🇷"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇫🇷</span>France</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="true" data-value="portugal" data-label="Portugal" data-icon="🇵🇹"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇵🇹</span>Portugal</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="espagne" data-label="Espagne" data-icon="🇪🇸"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇪🇸</span>Espagne</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="italie" data-label="Italie" data-icon="🇮🇹"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇮🇹</span>Italie</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="canada" data-label="Canada" data-icon="🇨🇦"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇨🇦</span>Canada</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="japon" data-label="Japon" data-icon="🇯🇵"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇯🇵</span>Japon</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="maroc" data-label="Maroc" data-icon="🇲🇦"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇲🇦</span>Maroc</span><span class="select-option-check" aria-hidden="true">✓</span></button></div><p class="select-empty" data-select-empty role="status" hidden>Aucun pays ne correspond à cette recherche.</p></div>
+            <div class="select-popover" hidden><div class="select-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg><input type="search" data-select-search aria-label="Rechercher un pays" aria-controls="demo-delivery-options" placeholder="Rechercher un pays" autocomplete="off" spellcheck="false"><button type="button" class="select-clear" data-select-clear aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div><div class="select-options" id="demo-delivery-options" role="listbox" aria-labelledby="demo-delivery-label" aria-multiselectable="true"><button class="select-option" type="button" role="option" aria-selected="true" data-value="france" data-label="France" data-icon="🇫🇷"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇫🇷</span>France</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="true" data-value="portugal" data-label="Portugal" data-icon="🇵🇹"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇵🇹</span>Portugal</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="espagne" data-label="Espagne" data-icon="🇪🇸"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇪🇸</span>Espagne</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="italie" data-label="Italie" data-icon="🇮🇹"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇮🇹</span>Italie</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="canada" data-label="Canada" data-icon="🇨🇦"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇨🇦</span>Canada</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="japon" data-label="Japon" data-icon="🇯🇵"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇯🇵</span>Japon</span><span class="select-option-check" aria-hidden="true">✓</span></button><button class="select-option" type="button" role="option" aria-selected="false" data-value="maroc" data-label="Maroc" data-icon="🇲🇦"><span class="select-option-copy"><span class="select-option-visual" aria-hidden="true">🇲🇦</span>Maroc</span><span class="select-option-check" aria-hidden="true">✓</span></button></div><p class="select-empty" data-select-empty role="status" hidden>Aucun pays ne correspond à cette recherche.</p></div>
             <input type="hidden" name="deliveryCountries" value="france,portugal"><small data-select-summary>2 pays sélectionnés.</small>
           </div>
           <div class="field select-field"><label for="demo-disabled-select">Environnement</label><button class="select-trigger" id="demo-disabled-select" type="button" disabled><span class="select-trigger-content"><span>Production</span></span><span class="select-chevron" aria-hidden="true"></span></button><small>Ce choix est verrouillé.</small></div>
@@ -439,6 +440,7 @@
             <div class="action-menu-example">
               <p>Icône seule</p>
               <div class="action-menu" data-action-menu>
+                <span class="cor-menu-surface" aria-hidden="true"></span>
                 <button class="button ghost large action-menu-trigger" type="button" id="action-trigger-icon" aria-haspopup="menu" aria-expanded="false" aria-controls="action-menu-icon" aria-label="Actions"><span class="action-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
                 <div class="action-menu-popup" id="action-menu-icon" role="menu" aria-labelledby="action-trigger-icon" hidden>
                   <button type="button" role="menuitem" tabindex="-1">Renommer</button>
@@ -450,6 +452,7 @@
             <div class="action-menu-example">
               <p>Icône et texte</p>
               <div class="action-menu" data-action-menu>
+                <span class="cor-menu-surface" aria-hidden="true"></span>
                 <button class="button ghost large action-menu-trigger" type="button" id="action-trigger-icon-text" aria-haspopup="menu" aria-expanded="false" aria-controls="action-menu-icon-text"><span class="action-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span> Actions</button>
                 <div class="action-menu-popup" id="action-menu-icon-text" role="menu" aria-labelledby="action-trigger-icon-text" hidden>
                   <button type="button" role="menuitem" tabindex="-1">Renommer</button>
@@ -461,6 +464,7 @@
             <div class="action-menu-example">
               <p>Texte seul</p>
               <div class="action-menu" data-action-menu>
+                <span class="cor-menu-surface" aria-hidden="true"></span>
                 <button class="button ghost large action-menu-trigger" type="button" id="action-trigger-text" aria-haspopup="menu" aria-expanded="false" aria-controls="action-menu-text">Actions</button>
                 <div class="action-menu-popup" id="action-menu-text" role="menu" aria-labelledby="action-trigger-text" hidden>
                   <button type="button" role="menuitem" tabindex="-1">Renommer</button>
@@ -869,18 +873,44 @@
       <button class="button primary" id="calendar-apply" type="button">Valider</button>
     </div>
   </div>
-  <script type="module" src="./app.js?v=wallet13"></script>
+  <script type="module" src="./app.js?v=ux1"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"
     integrity="sha384-/L1njH4bbgNt9Uk3HwJ272N9fxJzRBQCxhtwGkZiqgl+Nxpq2ETUNZhNMNV1RgyW" crossorigin="anonymous"></script>
   <script defer src="./street-map.js?v=1"></script>
   <script defer src="./motion.js?v=picker11"></script>
-<script defer src="./calendar.js?v=calendar-noscr1"></script>
+<script defer src="./picker-face.js?v=ux1"></script>
+<script defer src="./calendar.js?v=ux1"></script>
 <div id="aether-time-popover" class="calendar-popover aether-time-popover" role="dialog" aria-labelledby="aether-time-title" hidden>
-  <h2 id="aether-time-title">Choisir une heure</h2>
-  <div class="time-wheel-labels" aria-hidden="true"><span>Heures</span><span>Minutes</span></div>
-  <div class="time-wheels"><div class="time-wheel" data-wheel="hour" role="listbox" aria-label="Heures" tabindex="0"></div><span class="time-colon" aria-hidden="true">:</span><div class="time-wheel" data-wheel="minute" role="listbox" aria-label="Minutes" tabindex="0"></div></div>
-  <div class="calendar-actions"><button type="button" class="button ghost" data-time-cancel>Annuler</button><button type="button" class="button primary" data-time-apply>Valider</button></div>
+  <h2 id="aether-time-title" tabindex="-1">Choisir une heure</h2>
+  <form class="cor-time-form">
+    <div class="cor-time-fields">
+      <div class="cor-time-part">
+        <label for="cor-time-hours">Heures</label>
+        <div class="cor-time-stepper">
+          <button type="button" class="button secondary" data-time-step="-1" aria-label="Retirer une heure">−</button>
+          <input id="cor-time-hours" inputmode="numeric" pattern="[0-9]{1,2}" required maxlength="2" autocomplete="off" data-time-part="hour">
+          <button type="button" class="button secondary" data-time-step="1" aria-label="Ajouter une heure">+</button>
+        </div>
+      </div>
+      <span class="cor-time-separator" aria-hidden="true">:</span>
+      <div class="cor-time-part">
+        <label for="cor-time-minutes">Minutes</label>
+        <div class="cor-time-stepper">
+          <button type="button" class="button secondary" data-time-step="-1" aria-label="Retirer une minute">−</button>
+          <input id="cor-time-minutes" inputmode="numeric" pattern="[0-9]{1,2}" required maxlength="2" autocomplete="off" data-time-part="minute">
+          <button type="button" class="button secondary" data-time-step="1" aria-label="Ajouter une minute">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="cor-time-quarters" role="group" aria-label="Minutes rapides">
+      <button type="button" class="button ghost" data-time-minute="0" aria-label="00 minute">:00</button>
+      <button type="button" class="button ghost" data-time-minute="15" aria-label="15 minutes">:15</button>
+      <button type="button" class="button ghost" data-time-minute="30" aria-label="30 minutes">:30</button>
+      <button type="button" class="button ghost" data-time-minute="45" aria-label="45 minutes">:45</button>
+    </div>
+    <div class="calendar-actions"><button type="button" class="button ghost" data-time-cancel>Annuler</button><button type="submit" class="button primary">Valider</button></div>
+  </form>
 </div>
-<script defer src="./time-picker.js?v=picker11"></script>
+<script defer src="./time-picker.js?v=ux1"></script>
 </body>
 </html>

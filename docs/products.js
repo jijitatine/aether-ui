@@ -1,8 +1,9 @@
-import { setupSelects } from './select.js';
+import { renderTableLoading, animateTableLoaded } from './table-motion.js?v=ux1';
+import { setupSelects } from './select.js?v=ux1';
 import { setupPagination } from './pagination.js?v=2';
 import { setupBulkActions } from './bulk-actions.js';
 import { setupStepper, updateStepperSummary } from './stepper.js';
-import { setupCombobox } from './combobox.js';
+import { setupCombobox } from './combobox.js?v=ux1';
 import { createToast } from './toast.js?v=wallet13';
 
 const byId = (id) => document.getElementById(id);
@@ -155,7 +156,11 @@ function renderProduct(product) {
 function render() {
   const result = state === 'ready' ? visibleProducts() : [];
   const pageRows = pagination.slice(result);
-  rows.replaceChildren();
+  const wasLoading = rows.dataset.corTable === 'loading';
+  if (!wasLoading || state !== 'loading') {
+    delete rows.dataset.corTable;
+    rows.replaceChildren();
+  }
   table.setAttribute('aria-busy', String(state === 'loading'));
   add.disabled = state !== 'ready';
   for (const button of table.querySelectorAll('[data-sort]')) {
@@ -167,17 +172,16 @@ function render() {
   }
   if (state === 'loading') {
     count.textContent = 'Chargement des produits…';
-    for (let index = 0; index < 3; index += 1) {
-      const row = rows.insertRow();
-      row.setAttribute('aria-hidden', 'true');
-      for (let column = 0; column < 6; column += 1) row.insertCell().append(element('span', '', 'catalog-skeleton'));
-    }
+    if (!wasLoading) renderTableLoading(rows, 'products');
   } else if (state === 'error') {
     count.textContent = 'Erreur de chargement';
     showTableState('Impossible de charger le catalogue.', 'Réessayer', () => preview('loading', add));
   } else {
     count.textContent = result.length + (result.length > 1 ? ' produits' : ' produit');
-    if (pageRows.length) pageRows.forEach(renderProduct);
+    if (pageRows.length) {
+      pageRows.forEach(renderProduct);
+      if (wasLoading) animateTableLoaded(rows);
+    }
     else if (state === 'empty' || !products.length) {
       showTableState('Le catalogue est vide.', state === 'empty' ? 'Revenir au catalogue' : 'Ajouter un produit',
         () => state === 'empty' ? preview('ready', add) : openEditor(null, add));

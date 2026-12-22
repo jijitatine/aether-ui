@@ -13,7 +13,14 @@ Select one local clock time for a form.
 | `required`, `disabled`, `readOnly` | Form states exposed on the visible trigger; validate the stored value in the application. |
 | `description`, `error` | Optional instructions or a validation message associated with the field. |
 
-Use the Aether time wheel popover on the web, with hour and minute columns, a central selection band, and explicit Cancel/Apply actions. The web demo uses 24-hour display and minute precision. Native apps may use their platform picker. Store a local clock time without
+Use the Aether time popover on the web with direct numeric hour and minute fields,
+increment/decrement controls, quarter-hour minute shortcuts, and explicit Cancel/Apply
+actions. The web demo uses 24-hour display and minute precision, validates hours 00–23
+and minutes 00–59, and previews the draft in the trigger before confirmation. Cancel,
+Escape, and outside dismissal preserve the previous stored value and visible label.
+Use the same connected opening and closing motion as the calendar where space permits;
+otherwise fit the entire picker within the visual viewport. Native apps may use their
+platform picker. Store a local clock time without
 a time zone. When scheduling an instant, resolve the date, time, and applicable
 time zone in the application. Use seconds in the value only when the use case
 requires sub-minute precision.

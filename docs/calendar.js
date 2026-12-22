@@ -19,7 +19,7 @@
       const value = source && document.getElementById(source)?.value;
       return value ? new Date(value+'T00:00:00Z') : null;
     };
-    let trigger, closing=false, closeTimer;
+    let trigger, draft, closing=false, closeTimer;
     let range;
     let current;
     let today;
@@ -27,33 +27,35 @@
     let end;
     const hasNativePopover = typeof calendar.showPopover === 'function';
     const viewport = window.visualViewport;
+    const topbar = document.querySelector('.topbar, .catalog-nav');
     if (hasNativePopover) calendar.popover = 'manual';
 
     function positionCalendar() {
       if (calendar.hidden || closing) return;
 
-      const styles = getComputedStyle(calendar);
-      const edge = Number.parseFloat(styles.getPropertyValue('--aether-spacing-8'));
-      const { left, top, bottom } = trigger.getBoundingClientRect();
-      const viewportLeft = (viewport?.offsetLeft ?? 0) + edge;
-      const viewportTop = (viewport?.offsetTop ?? 0) + edge;
-      const viewportWidth = (viewport?.width ?? root.clientWidth) - 2 * edge;
-      const viewportHeight = (viewport?.height ?? root.clientHeight) - 2 * edge;
-      const viewportRight = viewportLeft + viewportWidth;
-      const viewportBottom = viewportTop + viewportHeight;
-
-      calendar.style.maxWidth = `${Math.max(0, viewportWidth)}px`;
-      const height = calendar.offsetHeight;
-      const below = bottom + edge;
-      const above = top - edge - height;
-      const fitsBelow = below >= viewportTop && below + height <= viewportBottom;
-      const fitsAbove = above >= viewportTop && top - edge <= viewportBottom;
-      const placement = fitsBelow ? 'below' : fitsAbove ? 'above' : 'floating';
+      const edge = 8;
+      const { left, top, bottom, width: fieldWidth } = trigger.getBoundingClientRect();
+      const x = viewport?.offsetLeft ?? 0, y = viewport?.offsetTop ?? 0;
+      const width = viewport?.width ?? root.clientWidth;
+      const height = viewport?.height ?? root.clientHeight;
+      const viewportBottom = y + height - edge;
+      const visibleTop = Math.max(y + edge, (topbar?.getBoundingClientRect().bottom ?? y) + edge);
+      calendar.style.maxWidth = Math.max(0, width - 2 * edge) + 'px';
+      const canJoin = height >= 440 && fieldWidth >= 270 && left >= x + edge && left + fieldWidth <= x + width - edge;
+      calendar.style.width = canJoin ? fieldWidth + 'px' : '';
+      const panelHeight = calendar.offsetHeight;
+      const below = bottom + (canJoin ? 0 : edge);
+      const above = top - panelHeight - (canJoin ? 0 : edge);
+      const placement = top >= visibleTop && below + panelHeight <= viewportBottom ? 'below'
+        : bottom <= viewportBottom && above >= visibleTop ? 'above' : 'center';
       calendar.dataset.placement = placement;
-      const desiredTop = placement === 'above' ? above : below;
-      calendar.style.left = `${Math.max(viewportLeft, Math.min(left, viewportRight - calendar.offsetWidth))}px`;
-      // Use the entire viewport when neither side of the trigger has enough room.
-      calendar.style.top = `${Math.max(viewportTop, Math.min(desiredTop, viewportBottom - height))}px`;
+      calendar.style.left = (placement === 'center'
+        ? x + Math.max(edge, (width - calendar.offsetWidth) / 2)
+        : Math.max(x + edge, Math.min(left, x + width - edge - calendar.offsetWidth))) + 'px';
+      calendar.style.top = (placement === 'center'
+        ? y + Math.max(edge, (height - panelHeight) / 2)
+        : placement === 'above' ? above : below) + 'px';
+      window.corailPickerFace?.(calendar, trigger, placement);
     }
 
     function finishClose() {
@@ -61,11 +63,15 @@
       if (hasNativePopover && calendar.matches(':popover-open')) calendar.hidePopover();
       calendar.hidden = true;
       calendar.classList.remove('picker-closing');
+      delete calendar.dataset.corPickerPhase;
+      delete calendar.dataset.corJoined;
+      if (trigger) delete trigger.dataset.corPickerEdge;
       calendar.inert = false;
       closing = false;
     }
     function closeCalendar(restoreFocus = false, immediate = false) {
       if (calendar.hidden) return;
+      draft?.cancel();
       if (immediate) { trigger.setAttribute('aria-expanded','false'); finishClose(); return; }
       if (closing) return;
       closing = true;
@@ -146,8 +152,12 @@
             : dateFormat.format(start)
         : range ? 'Choisissez la date de début.' : 'Choisissez un jour.';
       if (hint.textContent !== message) hint.textContent = message;
+      draft?.show(start
+        ? range ? `${fieldDateFormat.format(start)} – ${end ? fieldDateFormat.format(end) : '…'}`
+          : fieldDateFormat.format(start)
+        : null);
       positionCalendar();
-      if (focusDay) (weeks.querySelector('[tabindex="0"]') || calendar.querySelector('#calendar-prev')).focus({preventScroll:true});
+      if (focusDay) (weeks.querySelector('[tabindex="0"]') || apply).focus({preventScroll:true});
     }
 
     document.querySelectorAll('[data-calendar]').forEach((button) => {
@@ -158,6 +168,7 @@
         }
         closeCalendar(false, true);
         trigger = button;
+        draft = window.corailPickerDraft(calendar, trigger);
         range = button.dataset.calendar === 'range';
         const now = new Date();
         today = calendarDate(now.getFullYear(), now.getMonth(), now.getDate());
@@ -170,11 +181,14 @@
         renderCalendar();
         // Keep the shared popover outside field layout in every example.
         document.body.append(calendar);
+        calendar.dataset.corPickerPhase = 'primed';
         calendar.hidden = false;
         button.setAttribute('aria-expanded', 'true');
         if (hasNativePopover) calendar.showPopover();
         positionCalendar();
-        (weeks.querySelector('[tabindex="0"]') || calendar.querySelector('#calendar-prev')).focus({preventScroll:true});
+        void calendar.offsetHeight;
+        calendar.dataset.corPickerPhase = 'open';
+        (weeks.querySelector('[tabindex="0"]') || apply).focus({preventScroll:true});
       });
     });
 
@@ -204,6 +218,7 @@
     });
 
     apply.addEventListener('click', () => {
+      draft?.accept();
       committed.set(trigger, [start, end]);
       const input = document.getElementById(trigger.dataset.calendarInput);
       if (input) { input.value = start.toISOString().slice(0,10);

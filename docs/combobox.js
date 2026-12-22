@@ -1,15 +1,19 @@
+import { connectedPopup } from './connected-popup.js?v=ux1';
+
 export function setupCombobox(input, { getOptions, onSelect }) {
   const container = input.closest('.combobox');
   const popup = container.querySelector('.combobox-popup');
   const list = popup.querySelector('ul');
   const empty = popup.querySelector('p');
   const status = container.querySelector('[role="status"]');
+  const dock = connectedPopup(container, input, popup);
+  const isOpen = () => input.getAttribute('aria-expanded') === 'true';
   let options = [];
   let active = -1;
 
   function close() {
-    popup.hidden = true;
     input.setAttribute('aria-expanded', 'false');
+    dock.close();
     input.removeAttribute('aria-activedescendant');
     status.textContent = '';
     active = -1;
@@ -40,15 +44,15 @@ export function setupCombobox(input, { getOptions, onSelect }) {
     });
     list.replaceChildren(...nodes);
     empty.hidden = options.length > 0;
-    popup.hidden = false;
     input.setAttribute('aria-expanded', 'true');
+    dock.open('below');
     status.textContent = options.length
       ? options.length + (options.length === 1 ? ' suggestion disponible.' : ' suggestions disponibles.')
       : empty.textContent;
   }
 
   function move(direction) {
-    if (popup.hidden) open();
+    if (!isOpen()) open();
     if (!options.length) return;
     if (active >= 0) list.children[active].setAttribute('aria-selected', 'false');
     active = active < 0 && direction < 0
@@ -64,7 +68,7 @@ export function setupCombobox(input, { getOptions, onSelect }) {
     if (!event.isComposing) open();
   });
   input.addEventListener('compositionend', open);
-  input.addEventListener('click', () => { if (popup.hidden) open(); });
+  input.addEventListener('click', () => { if (!isOpen()) open(); });
   input.addEventListener('blur', close);
   popup.addEventListener('mousedown', (event) => event.preventDefault());
   input.addEventListener('keydown', (event) => {
@@ -76,12 +80,12 @@ export function setupCombobox(input, { getOptions, onSelect }) {
         move(event.key === 'ArrowDown' ? 1 : -1);
         break;
       case 'Enter':
-        if (popup.hidden || active < 0) break;
+        if (!isOpen() || active < 0) break;
         event.preventDefault();
         select(options[active]);
         break;
       case 'Escape':
-        if (popup.hidden) break;
+        if (!isOpen()) break;
         event.preventDefault();
         event.stopPropagation();
         close();

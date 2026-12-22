@@ -36,3 +36,5 @@ switches years. Escape and Cancel discard draft changes and restore trigger focu
 tabbing away also dismisses the draft and leaves focus at its destination.
 
 Use the Aether calendar popover for date selection rather than native browser date inputs. Store the selected date as ISO YYYY-MM-DD.
+
+When the field and the popup can fit together, join their visual surfaces and unfold vertically without scaling the day grid. Reflect draft dates (including range endpoints) in the field label while the popup is open, but do not change the submitted value before confirmation; restore the prior label on dismissal.
