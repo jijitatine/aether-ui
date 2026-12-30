@@ -60,3 +60,7 @@
 ## Widget theme composition
 
 - [ ] Calendar and weather controls use the existing Button, segmented Tabs, TextField, TimePicker, Slider and Badge styles where applicable, without local visual resets. Check Atlantique and Corail in light/dark.
+
+## TimePicker (when applicable)
+
+- [ ] Hour and minute inputs have full-height joined minus/plus segments, no internal gap, and visible inset keyboard focus. Pressed feedback does not shrink or detach the buttons.
