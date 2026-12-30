@@ -16,8 +16,10 @@ Select one local clock time for a form.
 Use the Aether time popover on the web with direct numeric hour and minute fields,
 increment/decrement controls, quarter-hour minute shortcuts, and explicit Cancel/Apply
 actions. Treat each numeric field and its two step buttons as one continuous
-control: one outer rounded border, zero internal gap or padding, straight internal
-separators and full-height end segments. Keep the end segments joined even while
+control: one outer rounded perimeter, zero internal gap or padding, and full-height
+end segments. Atlantique uses subtle straight dividers; Corail preserves its
+sculpted relief, with raised ends and a recessed numeric field using the theme's
+existing lighting and shadow roles instead of hard divider lines. Keep the end segments joined even while
 pressed or focused, with a visible inset focus indicator. Preserve the active
 theme's semantic surfaces and the existing direct input and keyboard behavior.
 The web demo uses 24-hour display and minute precision, validates hours 00–23

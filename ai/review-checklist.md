@@ -63,4 +63,4 @@
 
 ## TimePicker (when applicable)
 
-- [ ] Hour and minute inputs have full-height joined minus/plus segments, no internal gap, and visible inset keyboard focus. Pressed feedback does not shrink or detach the buttons.
+- [ ] Hour and minute inputs have full-height joined minus/plus segments, no internal gap, and visible inset keyboard focus. Pressed feedback does not shrink or detach the buttons. Corail retains its raised ends, recessed numbers and inverted pressed relief rather than flattening the control.
