@@ -38,3 +38,8 @@
 - [ ] Content works with long labels and realistic data.
 - [ ] Business logic remains separate from visual components.
 - [ ] Relevant automated tests and build commands pass.
+
+## CalendarWidget (when applicable)
+
+- [ ] The same indicator slides between dates; week/month transitions resize the card without remounting visible dates.
+- [ ] Cross-month dates, short and long months, keyboard navigation, event markers and empty agenda are checked.
