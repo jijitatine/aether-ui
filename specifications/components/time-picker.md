@@ -17,10 +17,12 @@ Use the Aether time popover on the web with direct numeric hour and minute field
 increment/decrement controls, quarter-hour minute shortcuts, and explicit Cancel/Apply
 actions. Treat each numeric field and its two step buttons as one continuous
 control: one outer rounded perimeter, zero internal gap or padding, and full-height
-end segments. Atlantique uses subtle straight dividers; Corail preserves its
-sculpted relief, with raised ends and a recessed numeric field using the theme's
-existing lighting and shadow roles instead of hard divider lines. Keep the end segments joined even while
-pressed or focused, with a visible inset focus indicator. Preserve the active
+end segments. Atlantique uses subtle straight dividers; Corail uses one raised
+surface, with the numeric field and both end segments at the same elevation.
+Apply Corail's existing lighting and raised shadow to the whole control, not
+to individual segments; use inset relief only on the actively pressed end.
+Keep the end segments joined even while pressed or focused, with a visible
+inset focus indicator. Preserve the active
 theme's semantic surfaces and the existing direct input and keyboard behavior.
 The web demo uses 24-hour display and minute precision, validates hours 00–23
 and minutes 00–59, and previews the draft in the trigger before confirmation. Cancel,

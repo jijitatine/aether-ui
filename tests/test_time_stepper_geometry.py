@@ -19,12 +19,13 @@ class TimeStepperGeometryTest(unittest.TestCase):
                     self.assertIn(prop, button)
                 if file.name == 'corail.css':
                     self.assertIn('box-shadow:var(--cor-raised)', group)
-                    self.assertIn('box-shadow:var(--cor-small)', button)
-                    self.assertIn('linear-gradient(145deg,var(--cor-finish),var(--cor-matte)', button)
+                    self.assertIn('background:transparent;box-shadow:none', button)
+                    self.assertIn('linear-gradient(145deg,var(--cor-finish),var(--cor-matte)', group)
                     self.assertNotIn('[data-time-step="-1"]{border-inline-end:', source)
                     self.assertNotIn('[data-time-step="1"]{border-inline-start:', source)
                     center = re.search(r'\.cor-time-stepper input\s*\{([^}]+)\}', source).group(1)
-                    self.assertIn('box-shadow:var(--cor-inset)', center)
+                    self.assertIn('background:transparent;box-shadow:none', center)
+                    self.assertNotIn('var(--cor-inset)', center)
                     self.assertIn('border-start-start-radius:calc(var(--aether-radius-16)', source)
                     self.assertIn('border-start-end-radius:calc(var(--aether-radius-16)', source)
                 else:
@@ -38,7 +39,7 @@ class TimeStepperGeometryTest(unittest.TestCase):
                 self.assertRegex(source, r'\.cor-time-stepper > \.button\[data-time-step\]:focus-visible\{[^}]*outline-offset:-3px')
 
     def test_cache_busted_theme_stylesheets_and_native_step_buttons(self):
-        for folder, stylesheet, version in ((DOCS, 'interaction-ux.css', 'time-stepper2'), (DOCS / 'corail', 'corail.css', 'time-stepper3')):
+        for folder, stylesheet, version in ((DOCS, 'interaction-ux.css', 'time-stepper2'), (DOCS / 'corail', 'corail.css', 'time-stepper4')):
             for filename in ('index.html', 'products.html'):
                 self.assertIn(f'{stylesheet}?v={version}', (folder / filename).read_text())
             page = (folder / 'index.html').read_text()
