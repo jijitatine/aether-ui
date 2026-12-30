@@ -27,6 +27,8 @@
 - [ ] Translucent content remains legible over the lightest and darkest supported backgrounds.
 - [ ] Touch targets and spacing remain usable.
 - [ ] Content remains usable at 200% zoom and with larger text.
+- [ ] Web pages suppress accidental double-tap zoom without disabling pinch zoom
+  or interfering with component-specific touch gestures.
 
 ## Adaptability and quality
 

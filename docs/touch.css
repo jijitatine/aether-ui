@@ -1,0 +1,8 @@
+/*
+ * Site-wide touch defaults: no browser double-tap zoom, but keep scrolling
+ * on both axes and two-finger pinch zoom. Zero selector specificity lets
+ * components (for example map and chart gestures) retain their own policies.
+ */
+:where(*) {
+  touch-action: manipulation;
+}

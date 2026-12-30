@@ -62,6 +62,11 @@ When sources conflict, use this order and report the conflict:
   form. Custom Select implementations must follow the documented listbox keyboard model;
   never rely on a browser's unstyled option menu for the Aether visual treatment.
 - Motion durations from the token scale and no essential information conveyed by motion.
+- On the web, default to `touch-action: manipulation` to avoid accidental page
+  double-tap zoom while retaining scrolling, browser pinch zoom and native text
+  selection. Use low-specificity defaults so custom gestures retain their own
+  policies. Do not restrict viewport scaling with `user-scalable=no` or
+  `maximum-scale=1`.
 - Light and dark themes are equal deliverables.
 
 ## Glass material rules
