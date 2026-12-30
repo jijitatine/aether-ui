@@ -54,3 +54,7 @@
 - [ ] High/low series share a scale, missing values are gaps, and all seven exact values are available through named day buttons.
 - [ ] Brightness changes the local screen illumination without dimming text contrast; reduced transparency and motion are honored.
 - [ ] Data is supplied by the host; demo measurements are labelled fictitious, and unavailable measurements are not invented.
+
+## Widget theme composition
+
+- [ ] Calendar and weather controls use the existing Button, segmented Tabs, TextField, TimePicker, Slider and Badge styles where applicable, without local visual resets. Check Atlantique and Corail in light/dark.

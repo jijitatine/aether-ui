@@ -54,13 +54,13 @@
     root.setAttribute('aria-label', 'Calendrier et agenda');
     root.innerHTML = `
       <div class="aw-toolbar">
-        <div class="aw-segment" role="group" aria-label="Vue du calendrier">
+        <div class="tabs segmented aw-segment" role="group" aria-label="Vue du calendrier">
           <button type="button" data-aw-view="week" aria-pressed="true">Semaine</button>
           <button type="button" data-aw-view="month" aria-pressed="false">Mois</button>
         </div>
         <div class="aw-nav">
-          <button type="button" class="aw-icon" data-aw-step="-1" aria-label="Période précédente">${icon('m15 6-6 6 6 6')}</button>
-          <button type="button" class="aw-icon" data-aw-step="1" aria-label="Période suivante">${icon('m9 6 6 6-6 6')}</button>
+          <button type="button" class="icon-button aw-icon" data-aw-step="-1" aria-label="Période précédente">${icon('m15 6-6 6 6 6')}</button>
+          <button type="button" class="icon-button aw-icon" data-aw-step="1" aria-label="Période suivante">${icon('m9 6 6 6-6 6')}</button>
         </div>
       </div>
       <div class="aw-header" aria-hidden="true">
@@ -75,9 +75,9 @@
           </div>
         </div>
       </div>
-      <div class="aw-agenda-heading"><strong>Événements</strong><button class="aw-today" type="button">Aujourd’hui</button></div>
+      <div class="aw-agenda-heading"><strong>Événements</strong><button class="button ghost small aw-today" type="button">Aujourd’hui</button></div>
       <div class="aw-agenda"><ul class="aw-events" aria-label="Événements du jour"></ul>
-        ${options.onAdd ? '<button type="button" class="aw-icon aw-add" aria-label="Ajouter un événement">' + icon('M12 5v14M5 12h14') + '</button>' : ''}
+        ${options.onAdd ? '<button type="button" class="icon-button aw-icon aw-add" aria-label="Ajouter un événement">' + icon('M12 5v14M5 12h14') + '</button>' : ''}
       </div>
       <div class="aw-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>`;
 
@@ -162,7 +162,7 @@
       });
       selectedButton = buttons[selectedIndex];
       root.dataset.view = mode;
-      root.style.setProperty('--aw-tab', mode === 'month' ? '1' : '0');
+      root.querySelector('.aw-segment').style.setProperty('--tab-index', mode === 'month' ? '1' : '0');
       root.querySelectorAll('[data-aw-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.awView === mode)));
       viewport.style.setProperty('--aw-visible-rows', mode === 'month' ? calendar.rows : 1);
       grid.style.setProperty('--aw-offset', mode === 'month' ? 0 : selectedRow);
@@ -286,7 +286,7 @@
     const timeId = 'aw-demo-time-' + (++demoSequence);
     form.innerHTML = `
       <strong data-aw-add-date></strong>
-      <label>Événement<input name="title" type="text" required maxlength="120" placeholder="Nom de l’événement"></label>
+      <div class="field aw-title-field"><label for="${timeId}-title">Événement</label><input id="${timeId}-title" name="title" type="text" required maxlength="120" placeholder="Nom de l’événement"></div>
       <div class="date-time-field aw-time-field">
         <label id="${timeId}-label" for="${timeId}-trigger">Heure (facultative)</label>
         <input id="${timeId}" name="time" type="hidden" value="">
@@ -296,9 +296,9 @@
           <span id="${timeId}-value" data-calendar-value data-empty>Choisir une heure</span>
           <span class="date-time-icon date-time-icon-clock" aria-hidden="true"></span>
         </button>
-        <button type="button" class="aw-time-clear" data-aw-clear-time hidden>Effacer l’heure</button>
+        <button type="button" class="button ghost small aw-time-clear" data-aw-clear-time hidden>Effacer l’heure</button>
       </div>
-      <div class="aw-form-actions"><button type="button" data-aw-cancel>Annuler</button><button type="submit">Ajouter</button></div>`;
+      <div class="aw-form-actions"><button class="button secondary" type="button" data-aw-cancel>Annuler</button><button class="button primary" type="submit">Ajouter</button></div>`;
     root.append(form);
     const timeInput = form.elements.time;
     const timeTrigger = form.querySelector('[data-time-input]');

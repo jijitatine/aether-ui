@@ -626,3 +626,14 @@ html[data-theme="dark"]{--cor-press-dark:#0f2017ac;--cor-press-light:#506d5b79;-
  --cor-picker-fold:inset(100% -24px calc(-1 * var(--cor-picker-header) - 24px) -24px);
  --cor-picker-edge-clip:inset(-24px -24px calc(-1 * var(--cor-picker-header) - 24px) -24px);
 }
+
+/* Widget segmented controls reuse the ceramic track and finish with one moving surface. */
+.tabs.segmented:where(.aw-segment,.ww-tabs) { background:var(--cor-cavity); box-shadow:var(--cor-inset); overflow:visible; }
+.tabs.segmented:where(.aw-segment,.ww-tabs)::before { background:var(--cor-finish); box-shadow:var(--cor-small); }
+.tabs.segmented:where(.aw-segment,.ww-tabs) button:is([aria-selected="true"],[aria-pressed="true"]) {
+  background:transparent; box-shadow:none; color:var(--aether-semantic-accent);
+}
+.aether-calendar-widget, .aether-weather-widget {
+  background:var(--cor-matte); border-color:transparent; box-shadow:var(--cor-raised);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+}

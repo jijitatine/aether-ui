@@ -45,5 +45,6 @@ Use existing semantic surface, text, border, accent, glass material, spacing,
 radius, display typography and motion tokens. Only the elevated outer card may
 use translucent material; its dense calendar is opaque. Support light/dark,
 reduced transparency, an opaque backdrop fallback, narrow widths and touch.
-No neumorphic relief. The shared demo follows each theme's semantic palette without
-using its relief effects. Framework adapters remain out of scope.
+The web demo composes shared segmented Tabs, icon buttons, Button variants,
+TextField and TimePicker; the active theme supplies their appearance. The outer
+card adopts the theme material; the day grid keeps its single sliding indicator. Framework adapters remain out of scope.

@@ -2,7 +2,7 @@
 
 ## Purpose
 A compact weather instrument for dashboards. Compose Card, segmented Tabs, Chart
-and native Slider with an original flat Aether appearance. It is not a weather
+and native Slider with the active Aether theme appearance. It is not a weather
 service and does not request the user's location, call an API or persist settings.
 
 ## API (framework-neutral)
@@ -58,6 +58,6 @@ and pinch zoom. All status labels are text, never color alone.
 
 Use existing Aether semantic surface, border, accent, status and text roles,
 spacing, radius, typography and duration tokens. No new tokens are required.
-No neumorphic relief or blurred layers; theme palettes are honored in light
-and dark. The screen gradient is decorative and has an opaque fallback.
+The controls use shared segmented Tabs, Button, Slider and Badge styles; the
+outer card uses the active theme material. The instrument screen remains opaque. The screen gradient is decorative and has an opaque fallback.
 The catalogue uses explicitly fictional sample data for Aix-en-Provence.

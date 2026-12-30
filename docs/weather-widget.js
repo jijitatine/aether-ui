@@ -142,7 +142,7 @@
       append(plot,guide,canvas,dot);
       const grid=el('div','ww-day-grid');
       days.forEach((d,i)=>{
-        const b=button('ww-day');
+        const b=button('button ghost small ww-day');
         append(b,el('span','',d.day || String(i+1)),el('strong','',degree(d.high)),el('span','',degree(d.low)));
         b.setAttribute('aria-label',(d.label||d.day||'Jour '+(i+1))+', maximum '+degree(d.high)+', minimum '+degree(d.low));
         b.addEventListener('click',()=>selectDay(i));
@@ -163,11 +163,10 @@
       // Host supplies index definition, rating and scale position; no regulatory assumptions.
       const scale=el('div','ww-air-scale');scale.setAttribute('aria-hidden','true');
       for(let i=0;i<5;i++){const tick=el('i');tick.dataset.current=String(i===a.level);scale.append(tick);}
-      if(['success','warning','danger'].includes(a.tone))stat.querySelector('.ww-air-status').style.color='var(--aether-semantic-'+a.tone+')';
+      stat.querySelector('.ww-air-status').classList.add('badge', ['success','warning','danger'].includes(a.tone) ? a.tone : 'neutral');
       append(air,stat,scale,append(el('div','ww-metrics'),metric('PM2,5',value(a.pm25,' µg/m³')),metric('CO₂ (capteur)',value(a.co2,' ppm')),metric('Humidité',value(a.humidity,' %')),metric('Pression',value(a.pressure,' hPa'))));
     } else unavailable(air,'Mesures de qualité de l’air indisponibles.');
-    const tablist=el('div','ww-tabs');tablist.setAttribute('role','tablist');tablist.setAttribute('aria-label','Vue météo');
-    const indicator=el('span','ww-tab-indicator');indicator.setAttribute('aria-hidden','true');tablist.append(indicator);
+    const tablist=el('div','tabs segmented ww-tabs');tablist.setAttribute('role','tablist');tablist.setAttribute('aria-label','Vue météo');
     const tabs=labels.map((label,i)=>{
       const b=button('ww-tab');
       const icon=el('span','ww-tab-icon',['☀','⌁','≋'][i]);icon.setAttribute('aria-hidden','true');
@@ -182,7 +181,7 @@
       tablist.append(b);return b;
     });
     function updateTabs() {
-      tablist.style.setProperty('--ww-tab',requested);
+      tablist.style.setProperty('--tab-index',requested);
       tabs.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===requested));b.tabIndex=i===requested?0:-1;});
     }
     const allPanels=[today,week,air];
@@ -225,7 +224,7 @@
     }
     append(card,tablist);
     updateTabs();
-    const light=el('div','ww-light'), range=el('input'), output=el('output');
+    const light=el('div','ww-light'), range=el('input','aether-slider'), output=el('output');
     range.type='range';range.min='0';range.max='100';range.step='1';range.id=id+'-brightness';
     range.value=String(brightness);
     const label=append(el('label'),doc.createTextNode('Luminosité'),output);
@@ -233,6 +232,7 @@
     function setBrightness(n, report) {
       brightness=Math.round(clamp(n,0,100));
       card.style.setProperty('--ww-brightness',brightness+'%');
+      range.style.setProperty('--aether-slider-progress',brightness+'%');
       output.textContent=brightness+' %';range.value=String(brightness);range.setAttribute('aria-valuetext',brightness+' pour cent');
       if(report)notify();
     }
