@@ -256,6 +256,7 @@
     };
   }
 
+  let demoSequence = 0;
   function setupDemo(root) {
     const today = localToday();
     const events = [
@@ -282,16 +283,50 @@
     const form = document.createElement('form');
     form.className = 'aw-demo-form';
     form.hidden = true;
-    form.innerHTML = '<strong data-aw-add-date></strong><label>Événement<input name="title" type="text" required maxlength="120" placeholder="Nom de l’événement"></label><label>Heure (facultative)<input name="time" type="time"></label><div class="aw-form-actions"><button type="button" data-aw-cancel>Annuler</button><button type="submit">Ajouter</button></div>';
+    const timeId = 'aw-demo-time-' + (++demoSequence);
+    form.innerHTML = `
+      <strong data-aw-add-date></strong>
+      <label>Événement<input name="title" type="text" required maxlength="120" placeholder="Nom de l’événement"></label>
+      <div class="date-time-field aw-time-field">
+        <label id="${timeId}-label" for="${timeId}-trigger">Heure (facultative)</label>
+        <input id="${timeId}" name="time" type="hidden" value="">
+        <button id="${timeId}-trigger" type="button" class="date-time-control calendar-trigger"
+          data-time-input="${timeId}" aria-haspopup="dialog" aria-controls="aether-time-popover"
+          aria-expanded="false" aria-labelledby="${timeId}-label ${timeId}-value">
+          <span id="${timeId}-value" data-calendar-value data-empty>Choisir une heure</span>
+          <span class="date-time-icon date-time-icon-clock" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="aw-time-clear" data-aw-clear-time hidden>Effacer l’heure</button>
+      </div>
+      <div class="aw-form-actions"><button type="button" data-aw-cancel>Annuler</button><button type="submit">Ajouter</button></div>`;
     root.append(form);
+    const timeInput = form.elements.time;
+    const timeTrigger = form.querySelector('[data-time-input]');
+    const timeLabel = timeTrigger.querySelector('[data-calendar-value]');
+    const clearTime = form.querySelector('[data-aw-clear-time]');
+    timeInput.addEventListener('change', () => { clearTime.hidden = !timeInput.value; });
+    function resetTime(restoreFocus = false) {
+      window.AetherTimePicker?.dismiss(timeTrigger);
+      timeInput.value = '';
+      timeLabel.textContent = 'Choisir une heure';
+      timeLabel.setAttribute('data-empty', '');
+      clearTime.hidden = true;
+      if (restoreFocus) timeTrigger.focus({ preventScroll: true });
+    }
+    clearTime.addEventListener('click', () => resetTime(true));
     function closeForm(restoreFocus = true) {
+      resetTime();
       form.hidden = true;
       form.reset();
       if (restoreFocus) root.querySelector('.aw-add').focus({ preventScroll: true });
     }
     form.querySelector('[data-aw-cancel]').addEventListener('click', () => closeForm());
     form.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { event.preventDefault(); closeForm(); }
+      // Escape dismisses the shared time popup before it can dismiss the add form.
+      if (event.key === 'Escape' && timeTrigger.getAttribute('aria-expanded') !== 'true') {
+        event.preventDefault();
+        closeForm();
+      }
     });
     form.addEventListener('submit', event => {
       event.preventDefault();

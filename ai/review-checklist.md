@@ -43,6 +43,9 @@
 
 - [ ] The same indicator slides between dates; week/month transitions resize the card without remounting visible dates.
 - [ ] Cross-month dates, short and long months, keyboard navigation, event markers and empty agenda are checked.
+- [ ] The event form uses the active theme's shared TimePicker; cancel preserves
+  the confirmed time, clear/reset restores an empty value, and date/form changes
+  dismiss the shared popover.
 
 
 ## WeatherWidget (when applicable)

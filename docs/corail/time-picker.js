@@ -107,26 +107,38 @@
     timer = setTimeout(finish, 250);
   }
 
-  document.querySelectorAll('[data-time-input]').forEach(button => {
-    button.addEventListener('click', () => {
-      if (!panel.hidden && trigger === button && !closing) { close(); return; }
-      if (!panel.hidden) { draft?.cancel(); trigger.setAttribute('aria-expanded', 'false'); finish(); }
-      trigger = button;
-      draft = window.corailPickerDraft(panel, trigger);
-      input = document.getElementById(button.dataset.timeInput);
-      const now = new Date();
-      const parts = input.value ? input.value.split(':').map(Number) : [now.getHours(), now.getMinutes()];
-      parts.forEach((value, i) => setPart(i, value));
-      panel.dataset.corPickerPhase = 'primed';
-      panel.hidden = false;
-      if (native) panel.showPopover();
-      trigger.setAttribute('aria-expanded', 'true');
-      position();
-      void panel.offsetHeight;
-      panel.dataset.corPickerPhase = 'open';
-      panel.querySelector('h2').focus({preventScroll:true});
-    });
+  // The same picker serves static fields and dynamically inserted form controls.
+  document.addEventListener('click', event => {
+    const button = event.target.closest?.('[data-time-input]');
+    if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
+    const targetInput = document.getElementById(button.dataset.timeInput);
+    if (!targetInput || targetInput.disabled || targetInput.readOnly) return;
+    if (!panel.hidden && trigger === button && !closing) { close(); return; }
+    if (!panel.hidden) { draft?.cancel(); trigger.setAttribute('aria-expanded', 'false'); finish(); }
+    trigger = button;
+    input = targetInput;
+    draft = window.corailPickerDraft(panel, trigger);
+    const now = new Date();
+    const parts = input.value ? input.value.split(':').map(Number) : [now.getHours(), now.getMinutes()];
+    parts.forEach((value, i) => setPart(i, value));
+    panel.dataset.corPickerPhase = 'primed';
+    panel.hidden = false;
+    if (native) panel.showPopover();
+    trigger.setAttribute('aria-expanded', 'true');
+    position();
+    void panel.offsetHeight;
+    panel.dataset.corPickerPhase = 'open';
+    panel.querySelector('h2').focus({preventScroll:true});
   });
+
+  // Release the top-layer panel before its owning form is hidden or reset.
+  window.AetherTimePicker = {
+    dismiss(button) {
+      if (trigger !== button || panel.hidden) return;
+      if (!closing) close();
+      if (!panel.hidden) finish();
+    }
+  };
 
   form.addEventListener('submit', event => {
     event.preventDefault();

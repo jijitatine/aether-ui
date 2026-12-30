@@ -18,6 +18,11 @@ increment/decrement controls, quarter-hour minute shortcuts, and explicit Cancel
 actions. The web demo uses 24-hour display and minute precision, validates hours 00–23
 and minutes 00–59, and previews the draft in the trigger before confirmation. Cancel,
 Escape, and outside dismissal preserve the previous stored value and visible label.
+The same shared web popover supports dynamically inserted triggers: each trigger
+uses `data-time-input` pointing to its own hidden value input. Owners that remove,
+hide or reset their field may call `AetherTimePicker.dismiss(trigger)` to cancel
+the draft and immediately release the popover. Optional owners can clear the
+stored value and restore their empty label without inventing a default time.
 Use the same connected opening and closing motion as the calendar where space permits;
 otherwise fit the entire picker within the visual viewport. Native apps may use their
 platform picker. Store a local clock time without

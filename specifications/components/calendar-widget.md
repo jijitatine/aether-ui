@@ -12,6 +12,10 @@ local-date conventions. It has no popup, confirmation or submitted form value.
 - `onChange({date, view})`: fires on selection, view or period changes.
 - `onAdd(date)`: optional consumer-provided action to create an event. The widget
   itself neither fetches nor persists agenda data.
+- The documentation's optional add-event form uses the shared [TimePicker](time-picker.md)
+  control of the active theme, not a native web time input. An empty value is valid;
+  users can clear a previously confirmed time. Reset/dismiss the picker and its
+  draft when closing the event form or switching dates.
 
 ## Layout and motion
 Display the selected day prominently with the weekday and month/year, a two-state

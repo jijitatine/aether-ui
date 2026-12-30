@@ -41,7 +41,7 @@
     backdrop-filter: none;
   }
 }
-.aether-calendar-widget button {
+.aether-calendar-widget button:where(:not(.calendar-trigger)) {
   appearance: none;
   font: inherit;
   color: inherit;
@@ -51,7 +51,7 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.aether-calendar-widget button:focus-visible,
+.aether-calendar-widget button:where(:not(.calendar-trigger)):focus-visible,
 .aether-calendar-widget input:focus-visible {
   outline: 2px solid var(--aether-semantic-accent);
   outline-offset: -2px;
@@ -169,7 +169,18 @@
 .aw-demo-form { display:grid; gap:var(--aether-spacing-8); margin-top:var(--aether-spacing-12); padding-top:var(--aether-spacing-12); border-top:1px solid var(--aether-semantic-border); }
 .aw-demo-form[hidden] { display:none; }
 .aw-demo-form label { display:grid; gap:var(--aether-spacing-4); font-size:var(--aether-fontSize-caption); font-weight:600; }
-.aw-demo-form input { width:100%; min-width:0; padding:var(--aether-spacing-8); min-height:var(--aether-button-height-medium); font:inherit; border:1px solid var(--aether-semantic-border); border-radius:var(--aether-radius-10); color:var(--aether-semantic-text-primary); background:var(--aether-semantic-surface); }
+.aw-demo-form input[type="text"] { width:100%; min-width:0; padding:var(--aether-spacing-8); min-height:var(--aether-button-height-medium); font:inherit; border:1px solid var(--aether-semantic-border); border-radius:var(--aether-radius-10); color:var(--aether-semantic-text-primary); background:var(--aether-semantic-surface); }
+.aw-time-field { min-width:0; }
+.aw-time-field input[type="hidden"], .aw-time-clear[hidden] { display:none; }
+.aether-calendar-widget .aw-time-clear {
+  justify-self:end;
+  min-height:var(--aether-button-height-small);
+  padding:var(--aether-spacing-4) var(--aether-spacing-8);
+  border-radius:var(--aether-radius-6);
+  color:var(--aether-semantic-accent);
+  font-size:var(--aether-fontSize-caption);
+  font-weight:600;
+}
 .aw-form-actions { display:flex; gap:var(--aether-spacing-8); justify-content:flex-end; }
 .aether-calendar-widget .aw-form-actions button { min-height:var(--aether-button-height-medium); padding:var(--aether-spacing-8) var(--aether-spacing-12); border-radius:var(--aether-radius-10); border:1px solid var(--aether-semantic-border); background:var(--aether-semantic-surface); font-weight:600; }
 .aether-calendar-widget .aw-form-actions button[type="submit"] { color:var(--aether-semantic-accent); border-color:var(--aether-semantic-accent); }

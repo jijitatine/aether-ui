@@ -29,6 +29,25 @@ class CalendarWidgetTest(unittest.TestCase):
         self.assertIn('transition:height var(--aether-duration-normal)', css)
         self.assertIn('.aw-puck', css)
 
+    def test_event_form_uses_theme_time_picker(self):
+        widget = (DOCS / 'calendar-widget.js').read_text()
+        self.assertIn('name="time" type="hidden"', widget)
+        self.assertNotIn('type="time"', widget)
+        self.assertIn('class="date-time-control calendar-trigger"', widget)
+        self.assertIn('data-time-input=', widget)
+        self.assertIn('aria-controls="aether-time-popover"', widget)
+        self.assertIn("timeInput.value = ''", widget)
+        self.assertIn('AetherTimePicker?.dismiss(timeTrigger)', widget)
+        self.assertIn('data-aw-clear-time', widget)
+        for folder in (DOCS, DOCS / 'corail'):
+            page = (folder / 'index.html').read_text()
+            self.assertLess(page.index('time-picker.js?v='), page.index('calendar-widget.js?v='))
+            self.assertIn('id="aether-time-popover"', page)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node.js required for picker behavior')
+    def test_dynamic_time_picker_lifecycle(self):
+        subprocess.run(['node', 'tests/test_time_picker_dynamic.js'], cwd=ROOT, check=True)
+
     @unittest.skipUnless(shutil.which('node'), 'Node.js required for date arithmetic')
     def test_calendar_date_arithmetic(self):
         script = """
